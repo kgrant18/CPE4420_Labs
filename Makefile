@@ -1,20 +1,19 @@
 CXX = g++
 CXXFLAGS = -O3 -pthread -Wall -Wextra $(shell pkg-config --cflags opencv4)
-LIBS = $(shell pkg-config --cflags --libs opencv4)
+LIBS = -pthread $(shell pkg-config --libs opencv4)
 
-TARGET = original
-SRC = sobel_original.cpp
-OBJ = sobel_original.o 
+all: original sobel_optimized
 
-all: $(TARGET)
+original: sobel_original.o
+	$(CXX) -o $@ $^ $(LIBS)
 
-$(TARGET): $(OBJ)
-	$(CXX) -o $(TARGET) $(OBJ) $(LIBS)
+sobel_optimized: streamingSobel.o
+	$(CXX) -o $@ $^ $(LIBS)
 
-$(OBJ): $(SRC)
-	$(CXX) $(CXXFLAGS) -c $(SRC) -o $(OBJ) 
+%.o: %.cpp sobel_filter.h
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f *.o original sobel_optimized
 
 .PHONY: all clean

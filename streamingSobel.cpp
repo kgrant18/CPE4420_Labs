@@ -1,8 +1,9 @@
 /**************************************************************************
-* File: sobel_filter.cpp
+* File: streamingSobel.cpp
 * 
-* Description: Reads each frame of a 4K video @ 60Hz, converts it to
-grayscale, then applies a Sobel edge-detection filter
+* Description: Combines grayscale and sobel operations into one function 
+               using only 3 row-buffers, which helps reduce the memory
+               passes
 * 
 * Author: Kevin Grant
 *
@@ -57,7 +58,6 @@ void performStreamingSobel(const cv::Mat &frame, cv::Mat &out, RowBuffers& bufs,
        return;  
     }
 
-
     // assign the 3 row buffers without realloation each func call
     uchar *prev = bufs.prev.data(); 
     uchar *curr = bufs.curr.data(); 
@@ -106,7 +106,6 @@ void performStreamingSobel(const cv::Mat &frame, cv::Mat &out, RowBuffers& bufs,
             
             dst[x] = G; 
         }
-        
         
         // rotate oldest buffer 
         uchar* tmp = prev;
@@ -157,7 +156,110 @@ void assignWorkersForSobel(const cv::Mat &frame, Workspace& workspace, int numTh
     for (auto& worker : workers) {
         worker.join(); 
     }
+}
 
+/**************************************************************************
+* Function: workerMain
+*
+* Description: body of each persistent worker. Waits at the START gate,
+*              processes its band, waits at the DONE gate, repeats until
+*              the main thread sets quit.
+**************************************************************************/
+static void* workerMain(void* arg) {
+    // define workerArgs for specific thread
+    WorkerArgs* a = static_cast<WorkerArgs*>(arg);
+
+    // create thread pool for entire program and pass in current args
+    Pool* pool = a->pool; 
+
+    // same plit as before for getting worker rows
+    const int workRows = pool->workspace->out.rows - 2; 
+
+    // divide work equally among threads
+    const int startRow = 1 + a->id * workRows / pool->numThreads;
+    const int endRow = 1 + (a->id + 1) * workRows / pool->numThreads;
+
+    while (1) {
+        // sleep until main says to go
+        pthread_barrier_wait(&pool->start); 
+
+        // main thread is shutting the pool down
+        if (pool->quit) {
+            break; 
+        }
+
+        // kernel 
+        performStreamingSobel(
+            *pool->frame,
+            pool->workspace->out,
+            pool->workspace->threadBuffers[a->id],
+            startRow,
+            endRow
+        );
+
+        pthread_barrier_wait(&pool->done);
+    }
+
+    return nullptr;
+}
+
+/**************************************************************************
+* Function: startPool
+*
+* Description: creates the persistent workers ONCE. They immediately go
+*              to sleep at the START gate until runPool() opens it.
+**************************************************************************/
+void startPool(Pool& pool, Workspace& workspace, int numThreads) {
+    // initialize starting values
+    pool.numThreads = numThreads; 
+    pool.workspace = &workspace; 
+    pool.frame = nullptr; 
+    pool.quit = false; 
+
+    // each gate opens when numThreads workers + 1 have arrived
+    pthread_barrier_init(&pool.start, nullptr, numThreads + 1);
+    pthread_barrier_init(&pool.done,  nullptr, numThreads + 1);
+
+    pool.threads.resize(numThreads);
+    pool.args.resize(numThreads); 
+
+    for (int i = 0; i < numThreads; i++) {
+        pool.args[i].pool = &pool;
+        pool.args[i].id = i;
+
+        // create thread
+        if (pthread_create(&pool.threads[i], nullptr, workerMain, &pool.args[i]) != 0 ) {
+            std::fprintf(stderr, "pthread_create failed for worker %d\n", i);
+            std::exit(1);
+        }
+    }
+}
+
+/**************************************************************************
+* Function: runPool
+*
+* Description: processes one frame with the already-running workers:
+*              open the START gate, then wait at the DONE gate
+**************************************************************************/
+void runPool(Pool& pool, const cv::Mat& frame) {
+    pool.frame = &frame;                  // 1. tell workers which frame
+    pthread_barrier_wait(&pool.start);    // 2. "go": all workers wake up together
+    pthread_barrier_wait(&pool.done);     // 3. sleep until every band is finished
+}
+
+/**************************************************************************
+* Function: stopPool
+*
+* Description: tells the workers to exit and joins them only once
+**************************************************************************/
+void stopPool(Pool& pool) {
+    pool.quit = true;                     // 1. set the flag...
+    pthread_barrier_wait(&pool.start);    // 2. ...then open the START gate once more
+    for (int i = 0; i < pool.numThreads; i++) {
+        pthread_join(pool.threads[i], nullptr);   // 3. wait for each to exit
+    }
+    pthread_barrier_destroy(&pool.start);
+    pthread_barrier_destroy(&pool.done);
 }
 
 /**************************************************************************
@@ -190,24 +292,29 @@ bool loadFrame(const std::string& file_path, cv::Mat& frame) {
 /**************************************************************************
 * Function: checksum
 * 
-* Description: 64-bit FNV-la checksum function applied to every byte of an image
-*              in row-major order to detect if an image has changed (adopted from 
-*              Claude Code)
+* Description: FNV-1a checksum function provided by Professor
 *
 * return: uint64_t
 *
 **************************************************************************/
 
-uint64_t checksum(const cv::Mat& image) {
-   uint64_t h = 1469598103934665603ULL;
-   for (int y = 0; y < image.rows; y++) {
-        const uchar* p = image.ptr<uchar>(y); 
-        for (int x = 0; x < image.cols; x++) {
-            h ^= p[x]; h *= 1099511628211ULL;
-        }
-   }
+std::uint64_t checksum(const cv::Mat& image) {
+    if (image.type() != CV_8UC1) {
+        throw std::invalid_argument("checksum expects a CV_8UC1 image");
+    }
 
-   return h;
+    std::uint64_t hash = 14695981039346656037ULL;
+    constexpr std::uint64_t prime = 1099511628211ULL;
+
+    for (int y = 0; y < image.rows; ++y) {
+        const std::uint8_t* row = image.ptr<std::uint8_t>(y);
+        for (int x = 0; x < image.cols; ++x) {
+            hash ^= row[x];
+            hash *= prime;
+        }
+    }
+
+    return hash;
 }
 
 
@@ -228,6 +335,7 @@ int main(int argc, char *argv[]) {
     std::string input = "frame.ppm"; 
     bool dump = false; 
     std::string saveFrame;
+    bool usePool = false; 
  
     // handle command line arguments
     for (int i = 1; i < argc; i++) {
@@ -249,13 +357,17 @@ int main(int argc, char *argv[]) {
             dump = true; 
         }
 
+        else if (argument == "--pool") {
+            usePool = true; 
+        }
+
         else if (argument == "--save-frame" && (i + 1 < argc)) {
             saveFrame = argv[++i];
         }
 
 
         else {
-            std::fprintf(stderr, "Usage: %s --threads N --iterations K [--input f] [--dump] [--save-frame f]\n", argv[0]);
+            std::fprintf(stderr, "Usage: %s --threads N --iterations K [--input f] [--dump] [--pool] [--save-frame f]\n", argv[0]);
             return 1; 
         }
     }
@@ -288,26 +400,39 @@ int main(int argc, char *argv[]) {
     Workspace workspace;
     initWorkspace(workspace, frame.rows, frame.cols, numThreads); 
 
+    // create thread pool
+    Pool pool; 
+    if (usePool == true) {
+        startPool(pool, workspace, numThreads); 
+    }
+
     // start initial timer
     auto t0 = std::chrono::steady_clock::now(); 
     for (int i = 0; i < iterations; i++) {
-        assignWorkersForSobel(frame, workspace, numThreads); 
+        if (usePool == true) {
+            runPool(pool, frame);
+        } 
+        
+        else {
+            assignWorkersForSobel(frame, workspace, numThreads);
+        }
     }
     auto t1 = std::chrono::steady_clock::now(); 
 
+    if (usePool == true) {
+        stopPool(pool);
+    }
+
     // time in ms
     double loopMs = std::chrono::duration<double, std::milli>(t1 - t0).count(); 
-    std::printf("config=optimized threads=%d iterations=%d checksum=%016llx "   
+    std::printf("config=%s threads=%d iterations=%d checksum=%016llx "   
                 "loop_ms=%.1f ms_per_frame=%.3f\n",
-                numThreads, iterations, (unsigned long long)checksum(workspace.out),
+                usePool ? "optimized-pool" : "optimized", numThreads, iterations, (unsigned long long)checksum(workspace.out),
                 loopMs, loopMs / iterations); 
 
     if (dump) {
         cv::imwrite("out_optimized_" + std::to_string(numThreads) + "t.png", workspace.out);
     }
-
-
-    
 
     return 0;
 }
