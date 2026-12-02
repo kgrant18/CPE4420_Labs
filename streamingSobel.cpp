@@ -1,4 +1,4 @@
-/**************************************************************************
+            /**************************************************************************
 * File: streamingSobel.cpp
 * 
 * Description: Combines grayscale and sobel operations into one function 
@@ -25,6 +25,8 @@ void initWorkspace(Workspace& workspace, int rows, int columns, int numThreads) 
         b.prev.resize(columns);
         b.curr.resize(columns); 
         b.next.resize(columns); 
+        b.vs.resize(columns);
+        b.vd.resize(columns);
     }
 }
 
@@ -116,9 +118,89 @@ void performStreamingSobel(const cv::Mat &frame, cv::Mat &out, RowBuffers& bufs,
 }
 
 /**************************************************************************
+* Function: performSeparableSobel
+*
+* Description: same as performStreamingSobel, but Sobel is computed as a
+*              separable filter: a VERTICAL pass sums each column of the
+*              3-row window once, then a HORIZONTAL pass combines three
+*              neighbouring columns. Bit-identical output.
+**************************************************************************/
+void performSeparableSobel(const cv::Mat& frame, cv::Mat& out, RowBuffers& bufs, int startRow, int endRow) {
+    const int rows = frame.rows;
+    const int cols = frame.cols; 
+        
+    // define first row, guarantees we never start before 1
+    int first = std::max(startRow, 1);
+
+    // define end row, guarantees we stop before row - 1
+    int last = std::min(endRow, rows - 1); 
+  
+    // sanity check
+    if (first >= last || cols < 3) {
+       return;  
+    }
+    
+    uchar* prev = bufs.prev.data(); 
+    uchar* curr = bufs.curr.data(); 
+    uchar* next = bufs.next.data(); 
+    int16_t* vs = bufs.vs.data(); 
+    int16_t* vd = bufs.vd.data(); 
+
+    // priming gray rows first-1 and first
+    const cv::Vec3b* srcRow0 = frame.ptr<cv::Vec3b>(first - 1); 
+    const cv::Vec3b* srcRow1 = frame.ptr<cv::Vec3b>(first); 
+    for (int x = 0; x < cols; x++) {
+        prev[x] = (54*srcRow0[x][2] + 183*srcRow0[x][1] + 19*srcRow0[x][0]) >> 8;
+        curr[x] = (54*srcRow1[x][2] + 183*srcRow1[x][1] + 19*srcRow1[x][0]) >> 8;
+    }
+
+    for (int y = first; y < last; y++) {
+        // grayscale row y+1 into the free buffer
+        const cv::Vec3b* src = frame.ptr<cv::Vec3b>(y + 1); 
+        for (int x = 0; x < cols; x++) {
+            next[x] = (54*src[x][2] + 183*src[x][1] + 19*src[x][0]) >> 8;
+        }
+    
+
+        // vertical pass: combine the 3 rows once per column
+        for (int x = 0; x < cols; x++) {
+            // vertical smooth --> Gx
+            vs[x] = (int16_t)(prev[x] + 2 * curr[x] + next[x]); 
+
+            //verticial difference --> Gy
+            vd[x] = (int16_t)(prev[x] - next[x]);
+        }
+
+        // horizontal pass: combine 3 neighboring columns
+        uchar* dst = out.ptr<uchar>(y); 
+        for (int x = 1; x < cols -1; x++) {
+            int Gx = vs[x + 1] - vs[x - 1];
+            int Gy = vd[x - 1] + 2 * vd[x] + vd[x + 1];
+
+            int G = std::abs(Gx) + std::abs(Gy); 
+
+            // ensure maximum
+            if (G > 255) {
+                G = 255; 
+            }
+
+            dst[x] = G;
+        }
+    }
+
+    // rotate buffers 
+    uchar* tmp = prev; 
+    prev = curr; 
+    curr = next; 
+    next = tmp; 
+    
+}
+
+/**************************************************************************
 * Function: assignWorkersForSobel
 * 
-* Description: creates numThreads worker threads for parallelization 
+* Description: creates numThreads worker threads for parallelization; destorys
+               and joins thread per pixel --> overhead
 *
 * param grayImage: cv::Mat &frame: current frame being processed
 *                  int numThreads: number of threads to create
@@ -129,7 +211,7 @@ void performStreamingSobel(const cv::Mat &frame, cv::Mat &out, RowBuffers& bufs,
 *
 **************************************************************************/
 
-void assignWorkersForSobel(const cv::Mat &frame, Workspace& workspace, int numThreads) {
+void assignWorkersForSobel(const cv::Mat &frame, Workspace& workspace, int numThreads, KernelFn kernel) {
     const int workRows = frame.rows - 2; 
 
     // prepare the threads
@@ -143,7 +225,7 @@ void assignWorkersForSobel(const cv::Mat &frame, Workspace& workspace, int numTh
         int endRow = 1 + (i + 1) * workRows / numThreads;
 
         workers.emplace_back(
-            performStreamingSobel,
+            kernel,
             std::cref(frame),                       // passes input frame by constant reference 
             std::ref(workspace.out),                // passes shared output image by reference so all threads can write to it
             std::ref(workspace.threadBuffers[i]),   // passes the thread buffers
@@ -163,7 +245,10 @@ void assignWorkersForSobel(const cv::Mat &frame, Workspace& workspace, int numTh
 *
 * Description: body of each persistent worker. Waits at the START gate,
 *              processes its band, waits at the DONE gate, repeats until
-*              the main thread sets quit.
+*              the main thread sets quit
+*
+* param arg: void *: holds the thread pool and thread id
+* 
 **************************************************************************/
 static void* workerMain(void* arg) {
     // define workerArgs for specific thread
@@ -189,7 +274,7 @@ static void* workerMain(void* arg) {
         }
 
         // kernel 
-        performStreamingSobel(
+        pool->kernel(
             *pool->frame,
             pool->workspace->out,
             pool->workspace->threadBuffers[a->id],
@@ -208,13 +293,20 @@ static void* workerMain(void* arg) {
 *
 * Description: creates the persistent workers ONCE. They immediately go
 *              to sleep at the START gate until runPool() opens it.
+*
+* param pool: Pool&: the thread pool maintains the two barriers, frame pointer,
+                     workspace, and the quit flag
+* param workspace: Workspace&: holds the output image and the 3 row buffers
+* param numThreads: int: number of threads to be created
+*
 **************************************************************************/
-void startPool(Pool& pool, Workspace& workspace, int numThreads) {
+void startPool(Pool& pool, Workspace& workspace, int numThreads, KernelFn kernel) {
     // initialize starting values
     pool.numThreads = numThreads; 
     pool.workspace = &workspace; 
     pool.frame = nullptr; 
     pool.quit = false; 
+    pool.kernel = kernel;
 
     // each gate opens when numThreads workers + 1 have arrived
     pthread_barrier_init(&pool.start, nullptr, numThreads + 1);
@@ -240,17 +332,31 @@ void startPool(Pool& pool, Workspace& workspace, int numThreads) {
 *
 * Description: processes one frame with the already-running workers:
 *              open the START gate, then wait at the DONE gate
+*
+* param pool: Pool&: the thread pool maintains the two barriers, frame pointer,
+                     workspace, and the quit flag
+* param frame: const cv::Mat&: current frame being processed
+*
 **************************************************************************/
 void runPool(Pool& pool, const cv::Mat& frame) {
-    pool.frame = &frame;                  // 1. tell workers which frame
-    pthread_barrier_wait(&pool.start);    // 2. "go": all workers wake up together
-    pthread_barrier_wait(&pool.done);     // 3. sleep until every band is finished
+    // tell worker which frame
+    pool.frame = &frame;
+    
+    // go; all workers wake up together
+    pthread_barrier_wait(&pool.start); 
+    
+    // all workers sleep until every band is finished
+    pthread_barrier_wait(&pool.done);
 }
 
 /**************************************************************************
 * Function: stopPool
 *
 * Description: tells the workers to exit and joins them only once
+* 
+* param pool: Pool&: the thread pool maintains the two barriers, frame pointer,
+                     workspace, and the quit flag
+* 
 **************************************************************************/
 void stopPool(Pool& pool) {
     pool.quit = true;                     // 1. set the flag...
@@ -336,6 +442,7 @@ int main(int argc, char *argv[]) {
     bool dump = false; 
     std::string saveFrame;
     bool usePool = false; 
+    std::string kernelName = "direct";
  
     // handle command line arguments
     for (int i = 1; i < argc; i++) {
@@ -357,6 +464,10 @@ int main(int argc, char *argv[]) {
             dump = true; 
         }
 
+        else if (argument == "--kernel" && (i + 1 < argc)) {
+            kernelName = argv[++i];
+        }
+
         else if (argument == "--pool") {
             usePool = true; 
         }
@@ -367,7 +478,7 @@ int main(int argc, char *argv[]) {
 
 
         else {
-            std::fprintf(stderr, "Usage: %s --threads N --iterations K [--input f] [--dump] [--pool] [--save-frame f]\n", argv[0]);
+            std::fprintf(stderr, "Usage: %s --threads N --iterations K [--input f] [--dump] [--pool] [--save-frame f] [--kernel NAME]\n", argv[0]);
             return 1; 
         }
     }
@@ -396,6 +507,21 @@ int main(int argc, char *argv[]) {
     //cv::namedWindow("Sobel", cv::WINDOW_NORMAL);
     //cv::setWindowProperty("Sobel", cv::WND_PROP_FULLSCREEN, cv::WINDOW_FULLSCREEN);
 
+    // call the correct function based on passed in kernel
+    KernelFn kernel = nullptr; 
+    if (kernelName == "direct") {
+        kernel = performStreamingSobel;
+    }
+    
+    else if (kernelName == "separable") {
+        kernel = performSeparableSobel;
+    }
+
+    else {
+        std::fprintf(stderr, "Unknown kernel '%s' (choices: direct)\n", kernelName.c_str()); 
+        return 1;
+    }
+
     // initialize workspace outside main loop
     Workspace workspace;
     initWorkspace(workspace, frame.rows, frame.cols, numThreads); 
@@ -403,7 +529,7 @@ int main(int argc, char *argv[]) {
     // create thread pool
     Pool pool; 
     if (usePool == true) {
-        startPool(pool, workspace, numThreads); 
+        startPool(pool, workspace, numThreads, kernel); 
     }
 
     // start initial timer
@@ -414,7 +540,7 @@ int main(int argc, char *argv[]) {
         } 
         
         else {
-            assignWorkersForSobel(frame, workspace, numThreads);
+            assignWorkersForSobel(frame, workspace, numThreads, kernel);
         }
     }
     auto t1 = std::chrono::steady_clock::now(); 
@@ -425,9 +551,9 @@ int main(int argc, char *argv[]) {
 
     // time in ms
     double loopMs = std::chrono::duration<double, std::milli>(t1 - t0).count(); 
-    std::printf("config=%s threads=%d iterations=%d checksum=%016llx "   
+    std::printf("config=%s kernel=%s threads=%d iterations=%d checksum=%016llx "   
                 "loop_ms=%.1f ms_per_frame=%.3f\n",
-                usePool ? "optimized-pool" : "optimized", numThreads, iterations, (unsigned long long)checksum(workspace.out),
+                usePool ? "optimized-pool" : "optimized", kernelName.c_str(), numThreads, iterations, (unsigned long long)checksum(workspace.out),
                 loopMs, loopMs / iterations); 
 
     if (dump) {

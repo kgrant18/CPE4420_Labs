@@ -26,7 +26,10 @@ grayscale, then applies a Sobel edge-detection filter for edge detection
 
 struct RowBuffers {
     std::vector<uchar> prev, curr, next;    // one set per thread
+    std::vector<int16_t> vs, vd;            // separable kernel: vertical sums for one row 
 }; 
+
+typedef void (*KernelFn)(const cv::Mat& frame, cv::Mat& out, RowBuffers& bufs, int startRow, int endRow);
 
 struct Workspace {
     cv:: Mat out;                         // zeroes, allocated once
@@ -50,17 +53,19 @@ struct Pool {
     const cv::Mat* frame; 
     Workspace* workspace;
     bool quit; 
+    KernelFn kernel;
 };
 
 void initWorkspace(Workspace &workspace, int rows, int columns, int numThreads); 
 void generateGrayImage(const cv::Mat& frame, cv::Mat& gray); 
 void performSobelOperation(const cv::Mat& gray, cv::Mat& out); 
 void performStreamingSobel(const cv::Mat& frame, cv::Mat& out, RowBuffers& bufs, int startRow, int endRow);
-void assignWorkersForSobel(const cv::Mat& frame, Workspace& ws, int numThreads); 
+void assignWorkersForSobel(const cv::Mat& frame, Workspace& ws, int numThreads, KernelFn kernel); 
 bool loadFrame(const std::string& file_path, cv::Mat& frame); 
 std::uint64_t checksum(const cv::Mat& image); 
-void startPool(Pool& pool, Workspace& workspace, int numThreads);
+void startPool(Pool& pool, Workspace& workspace, int numThreads, KernelFn kernel);
 void runPool(Pool& pool, const cv::Mat& frame); 
 void stopPool(Pool& pool); 
+void performSeparableSobel(const cv::Mat& frame, cv::Mat& out, RowBuffers& bufs, int startRow, int endRow); 
 
 #endif // _SOBEL_FILTER_H

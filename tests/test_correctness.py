@@ -11,6 +11,7 @@ import sys
 
 THREADS = [1, 2, 3, 4, 8]
 MODES = [[], ["--pool"]]
+KERNELS = ["direct", "separable"]
 
 
 def run(cmd):
@@ -27,7 +28,7 @@ def reference(image, dump=False):
 
 
 def optimized(image, t, mode, dump=False):
-    return run(["./sobel_optimized", "--threads", str(t), "--iterations", "1", "--input", image]
+    return run(["./sobel_optimized", "--threads", str(t), "--iterations", "1", "--input", image, "--kernel", kernel]
                + mode + (["--dump"] if dump else []))
 
 
@@ -37,17 +38,18 @@ failures = 0
 for image in images:
     ref = reference(image)
     print(f"{os.path.basename(image):24s} reference {ref}")
-    for mode in MODES:
-        name = "pool" if mode else "per-frame"
-        for t in THREADS:
-            got = optimized(image, t, mode)
-            ok = (got == ref)
-            print(f"    optimized {t}T  {got}  {'PASS' if ok else 'FAIL'}")
-            if not ok:
-                failures += 1
-                reference(image, dump=True)                 # writes out_original.png
-                optimized(image, t, mode, dump=True)              # writes out_optimized_<t>t.png
-                subprocess.run([sys.executable, "compare.py", "out_original.png", f"out_optimized_{t}t.png"])
+    for kernel in KERNELS: 
+        for mode in MODES:
+            name = f"{kernel}/{'pool' if mode else 'per-frame'}"
+            for t in THREADS:
+                got = optimized(image, t, mode)
+                ok = (got == ref)
+                print(f"    optimized {t}T  {got}  {'PASS' if ok else 'FAIL'}")
+                if not ok:
+                    failures += 1
+                    reference(image, dump=True)                 # writes out_original.png
+                    optimized(image, t, mode, dump=True)              # writes out_optimized_<t>t.png
+                    subprocess.run([sys.executable, "compare.py", "out_original.png", f"out_optimized_{t}t.png"])
 
 print("\nALL PASS" if failures == 0 else f"\n{failures} FAILURE(S)")
 sys.exit(1 if failures else 0)
