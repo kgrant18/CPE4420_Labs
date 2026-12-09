@@ -1,0 +1,14 @@
+config=optimized-pool kernel=separable threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2121.3 ms_per_frame=17.678
+config=optimized-pool kernel=separable threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2136.7 ms_per_frame=17.806
+config=optimized-pool kernel=separable threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2120.7 ms_per_frame=17.672
+config=optimized-pool kernel=separable threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2139.1 ms_per_frame=17.826
+config=optimized-pool kernel=separable threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2154.7 ms_per_frame=17.956
+
+ Performance counter stats for './sobel_optimized --threads 4 --iterations 120 --pool --kernel separable' (5 runs):
+
+    13,330,926,974      cycles:u                                                                ( +-  0.08% )
+     5,169,128,977      instructions:u                   #    0.39  insn per cycle              ( +-  0.00% )
+   <not supported>      cycles:k                                                              
+
+           3.87367 +- 0.00767 seconds time elapsed  ( +-  0.20% )
+

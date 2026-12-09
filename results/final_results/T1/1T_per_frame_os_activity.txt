@@ -1,0 +1,15 @@
+config=optimized threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5343.3 ms_per_frame=44.527
+config=optimized threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5354.2 ms_per_frame=44.618
+config=optimized threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5349.2 ms_per_frame=44.576
+config=optimized threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5346.3 ms_per_frame=44.552
+config=optimized threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5344.3 ms_per_frame=44.536
+
+ Performance counter stats for './sobel_optimized --threads 1 --iterations 120' (5 runs):
+
+     7,078,944,011      task-clock                       #    0.995 CPUs utilized               ( +-  0.14% )
+               205      context-switches                 #   28.959 /sec                        ( +-  7.77% )
+                 0      cpu-migrations                   #    0.000 /sec                      
+            13,754      page-faults                      #    1.943 K/sec                       ( +-  0.00% )
+
+           7.11099 +- 0.00980 seconds time elapsed  ( +-  0.14% )
+

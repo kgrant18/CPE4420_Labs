@@ -1,0 +1,1853 @@
+
+sobel_0O.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <_Z17generateGrayImageRN2cv3MatE>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	53                   	push   rbx
+   9:	48 83 ec 48          	sub    rsp,0x48
+   d:	48 89 7d b8          	mov    QWORD PTR [rbp-0x48],rdi
+  11:	48 89 75 b0          	mov    QWORD PTR [rbp-0x50],rsi
+  15:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+  1c:	00 00 
+  1e:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  22:	31 c0                	xor    eax,eax
+  24:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+  28:	8b 50 0c             	mov    edx,DWORD PTR [rax+0xc]
+  2b:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+  2f:	8b 70 08             	mov    esi,DWORD PTR [rax+0x8]
+  32:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  36:	b9 00 00 00 00       	mov    ecx,0x0
+  3b:	48 89 c7             	mov    rdi,rax
+  3e:	e8 00 00 00 00       	call   43 <_Z17generateGrayImageRN2cv3MatE+0x43>
+  43:	c7 45 c4 00 00 00 00 	mov    DWORD PTR [rbp-0x3c],0x0
+  4a:	e9 f5 00 00 00       	jmp    144 <_Z17generateGrayImageRN2cv3MatE+0x144>
+  4f:	c7 45 c8 00 00 00 00 	mov    DWORD PTR [rbp-0x38],0x0
+  56:	e9 d5 00 00 00       	jmp    130 <_Z17generateGrayImageRN2cv3MatE+0x130>
+  5b:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  5e:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+  62:	89 d6                	mov    esi,edx
+  64:	48 89 c7             	mov    rdi,rax
+  67:	e8 00 00 00 00       	call   6c <_Z17generateGrayImageRN2cv3MatE+0x6c>
+  6c:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+  70:	8b 45 c8             	mov    eax,DWORD PTR [rbp-0x38]
+  73:	48 63 d0             	movsxd rdx,eax
+  76:	48 89 d0             	mov    rax,rdx
+  79:	48 01 c0             	add    rax,rax
+  7c:	48 01 c2             	add    rdx,rax
+  7f:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  83:	48 01 c2             	add    rdx,rax
+  86:	48 8d 45 e5          	lea    rax,[rbp-0x1b]
+  8a:	48 89 d6             	mov    rsi,rdx
+  8d:	48 89 c7             	mov    rdi,rax
+  90:	e8 00 00 00 00       	call   95 <_Z17generateGrayImageRN2cv3MatE+0x95>
+  95:	48 8d 45 e5          	lea    rax,[rbp-0x1b]
+  99:	be 00 00 00 00       	mov    esi,0x0
+  9e:	48 89 c7             	mov    rdi,rax
+  a1:	e8 00 00 00 00       	call   a6 <_Z17generateGrayImageRN2cv3MatE+0xa6>
+  a6:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  a9:	88 45 c1             	mov    BYTE PTR [rbp-0x3f],al
+  ac:	48 8d 45 e5          	lea    rax,[rbp-0x1b]
+  b0:	be 01 00 00 00       	mov    esi,0x1
+  b5:	48 89 c7             	mov    rdi,rax
+  b8:	e8 00 00 00 00       	call   bd <_Z17generateGrayImageRN2cv3MatE+0xbd>
+  bd:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  c0:	88 45 c2             	mov    BYTE PTR [rbp-0x3e],al
+  c3:	48 8d 45 e5          	lea    rax,[rbp-0x1b]
+  c7:	be 02 00 00 00       	mov    esi,0x2
+  cc:	48 89 c7             	mov    rdi,rax
+  cf:	e8 00 00 00 00       	call   d4 <_Z17generateGrayImageRN2cv3MatE+0xd4>
+  d4:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  d7:	88 45 c3             	mov    BYTE PTR [rbp-0x3d],al
+  da:	0f b6 45 c3          	movzx  eax,BYTE PTR [rbp-0x3d]
+  de:	6b d0 36             	imul   edx,eax,0x36
+  e1:	0f b6 45 c2          	movzx  eax,BYTE PTR [rbp-0x3e]
+  e5:	69 c0 b7 00 00 00    	imul   eax,eax,0xb7
+  eb:	8d 0c 02             	lea    ecx,[rdx+rax*1]
+  ee:	0f b6 55 c1          	movzx  edx,BYTE PTR [rbp-0x3f]
+  f2:	89 d0                	mov    eax,edx
+  f4:	c1 e0 03             	shl    eax,0x3
+  f7:	01 d0                	add    eax,edx
+  f9:	01 c0                	add    eax,eax
+  fb:	01 d0                	add    eax,edx
+  fd:	01 c8                	add    eax,ecx
+  ff:	c1 f8 08             	sar    eax,0x8
+ 102:	89 45 cc             	mov    DWORD PTR [rbp-0x34],eax
+ 105:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+ 108:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+ 10c:	89 d6                	mov    esi,edx
+ 10e:	48 89 c7             	mov    rdi,rax
+ 111:	e8 00 00 00 00       	call   116 <_Z17generateGrayImageRN2cv3MatE+0x116>
+ 116:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+ 11a:	8b 45 c8             	mov    eax,DWORD PTR [rbp-0x38]
+ 11d:	48 63 d0             	movsxd rdx,eax
+ 120:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+ 124:	48 01 d0             	add    rax,rdx
+ 127:	8b 55 cc             	mov    edx,DWORD PTR [rbp-0x34]
+ 12a:	88 10                	mov    BYTE PTR [rax],dl
+ 12c:	83 45 c8 01          	add    DWORD PTR [rbp-0x38],0x1
+ 130:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 134:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+ 137:	39 45 c8             	cmp    DWORD PTR [rbp-0x38],eax
+ 13a:	0f 8c 1b ff ff ff    	jl     5b <_Z17generateGrayImageRN2cv3MatE+0x5b>
+ 140:	83 45 c4 01          	add    DWORD PTR [rbp-0x3c],0x1
+ 144:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 148:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+ 14b:	39 45 c4             	cmp    DWORD PTR [rbp-0x3c],eax
+ 14e:	0f 8c fb fe ff ff    	jl     4f <_Z17generateGrayImageRN2cv3MatE+0x4f>
+ 154:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+ 158:	64 48 2b 04 25 28 00 	sub    rax,QWORD PTR fs:0x28
+ 15f:	00 00 
+ 161:	74 39                	je     19c <_Z17generateGrayImageRN2cv3MatE+0x19c>
+ 163:	eb 32                	jmp    197 <_Z17generateGrayImageRN2cv3MatE+0x197>
+ 165:	f3 0f 1e fa          	endbr64
+ 169:	48 89 c3             	mov    rbx,rax
+ 16c:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+ 170:	48 89 c7             	mov    rdi,rax
+ 173:	e8 00 00 00 00       	call   178 <_Z17generateGrayImageRN2cv3MatE+0x178>
+ 178:	48 89 d8             	mov    rax,rbx
+ 17b:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+ 17f:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+ 186:	00 00 
+ 188:	74 05                	je     18f <_Z17generateGrayImageRN2cv3MatE+0x18f>
+ 18a:	e8 00 00 00 00       	call   18f <_Z17generateGrayImageRN2cv3MatE+0x18f>
+ 18f:	48 89 c7             	mov    rdi,rax
+ 192:	e8 00 00 00 00       	call   197 <_Z17generateGrayImageRN2cv3MatE+0x197>
+ 197:	e8 00 00 00 00       	call   19c <_Z17generateGrayImageRN2cv3MatE+0x19c>
+ 19c:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+ 1a0:	48 8b 5d f8          	mov    rbx,QWORD PTR [rbp-0x8]
+ 1a4:	c9                   	leave
+ 1a5:	c3                   	ret
+
+00000000000001a6 <_Z21performSobelOperationRN2cv3MatE>:
+ 1a6:	f3 0f 1e fa          	endbr64
+ 1aa:	55                   	push   rbp
+ 1ab:	48 89 e5             	mov    rbp,rsp
+ 1ae:	48 83 ec 70          	sub    rsp,0x70
+ 1b2:	48 89 7d 98          	mov    QWORD PTR [rbp-0x68],rdi
+ 1b6:	48 89 75 90          	mov    QWORD PTR [rbp-0x70],rsi
+ 1ba:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 1be:	8b 50 0c             	mov    edx,DWORD PTR [rax+0xc]
+ 1c1:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 1c5:	8b 70 08             	mov    esi,DWORD PTR [rax+0x8]
+ 1c8:	48 8b 45 98          	mov    rax,QWORD PTR [rbp-0x68]
+ 1cc:	b9 00 00 00 00       	mov    ecx,0x0
+ 1d1:	48 89 c7             	mov    rdi,rax
+ 1d4:	e8 00 00 00 00       	call   1d9 <_Z21performSobelOperationRN2cv3MatE+0x33>
+ 1d9:	c7 45 a8 01 00 00 00 	mov    DWORD PTR [rbp-0x58],0x1
+ 1e0:	e9 e8 01 00 00       	jmp    3cd <_Z21performSobelOperationRN2cv3MatE+0x227>
+ 1e5:	8b 45 a8             	mov    eax,DWORD PTR [rbp-0x58]
+ 1e8:	8d 50 ff             	lea    edx,[rax-0x1]
+ 1eb:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 1ef:	89 d6                	mov    esi,edx
+ 1f1:	48 89 c7             	mov    rdi,rax
+ 1f4:	e8 00 00 00 00       	call   1f9 <_Z21performSobelOperationRN2cv3MatE+0x53>
+ 1f9:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+ 1fd:	8b 55 a8             	mov    edx,DWORD PTR [rbp-0x58]
+ 200:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 204:	89 d6                	mov    esi,edx
+ 206:	48 89 c7             	mov    rdi,rax
+ 209:	e8 00 00 00 00       	call   20e <_Z21performSobelOperationRN2cv3MatE+0x68>
+ 20e:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+ 212:	8b 45 a8             	mov    eax,DWORD PTR [rbp-0x58]
+ 215:	8d 50 01             	lea    edx,[rax+0x1]
+ 218:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 21c:	89 d6                	mov    esi,edx
+ 21e:	48 89 c7             	mov    rdi,rax
+ 221:	e8 00 00 00 00       	call   226 <_Z21performSobelOperationRN2cv3MatE+0x80>
+ 226:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+ 22a:	c7 45 ac 01 00 00 00 	mov    DWORD PTR [rbp-0x54],0x1
+ 231:	e9 80 01 00 00       	jmp    3b6 <_Z21performSobelOperationRN2cv3MatE+0x210>
+ 236:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 239:	48 98                	cdqe
+ 23b:	48 8d 50 ff          	lea    rdx,[rax-0x1]
+ 23f:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+ 243:	48 01 d0             	add    rax,rdx
+ 246:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 249:	0f b6 c0             	movzx  eax,al
+ 24c:	89 45 b4             	mov    DWORD PTR [rbp-0x4c],eax
+ 24f:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 252:	48 63 d0             	movsxd rdx,eax
+ 255:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+ 259:	48 01 d0             	add    rax,rdx
+ 25c:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 25f:	0f b6 c0             	movzx  eax,al
+ 262:	89 45 b8             	mov    DWORD PTR [rbp-0x48],eax
+ 265:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 268:	48 98                	cdqe
+ 26a:	48 8d 50 01          	lea    rdx,[rax+0x1]
+ 26e:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+ 272:	48 01 d0             	add    rax,rdx
+ 275:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 278:	0f b6 c0             	movzx  eax,al
+ 27b:	89 45 bc             	mov    DWORD PTR [rbp-0x44],eax
+ 27e:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 281:	48 98                	cdqe
+ 283:	48 8d 50 ff          	lea    rdx,[rax-0x1]
+ 287:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+ 28b:	48 01 d0             	add    rax,rdx
+ 28e:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 291:	0f b6 c0             	movzx  eax,al
+ 294:	89 45 c0             	mov    DWORD PTR [rbp-0x40],eax
+ 297:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 29a:	48 63 d0             	movsxd rdx,eax
+ 29d:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+ 2a1:	48 01 d0             	add    rax,rdx
+ 2a4:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 2a7:	0f b6 c0             	movzx  eax,al
+ 2aa:	89 45 c4             	mov    DWORD PTR [rbp-0x3c],eax
+ 2ad:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 2b0:	48 98                	cdqe
+ 2b2:	48 8d 50 01          	lea    rdx,[rax+0x1]
+ 2b6:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+ 2ba:	48 01 d0             	add    rax,rdx
+ 2bd:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 2c0:	0f b6 c0             	movzx  eax,al
+ 2c3:	89 45 c8             	mov    DWORD PTR [rbp-0x38],eax
+ 2c6:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 2c9:	48 98                	cdqe
+ 2cb:	48 8d 50 ff          	lea    rdx,[rax-0x1]
+ 2cf:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+ 2d3:	48 01 d0             	add    rax,rdx
+ 2d6:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 2d9:	0f b6 c0             	movzx  eax,al
+ 2dc:	89 45 cc             	mov    DWORD PTR [rbp-0x34],eax
+ 2df:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 2e2:	48 63 d0             	movsxd rdx,eax
+ 2e5:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+ 2e9:	48 01 d0             	add    rax,rdx
+ 2ec:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 2ef:	0f b6 c0             	movzx  eax,al
+ 2f2:	89 45 d0             	mov    DWORD PTR [rbp-0x30],eax
+ 2f5:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 2f8:	48 98                	cdqe
+ 2fa:	48 8d 50 01          	lea    rdx,[rax+0x1]
+ 2fe:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+ 302:	48 01 d0             	add    rax,rdx
+ 305:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+ 308:	0f b6 c0             	movzx  eax,al
+ 30b:	89 45 d4             	mov    DWORD PTR [rbp-0x2c],eax
+ 30e:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+ 311:	2b 45 b4             	sub    eax,DWORD PTR [rbp-0x4c]
+ 314:	89 c1                	mov    ecx,eax
+ 316:	8b 55 c0             	mov    edx,DWORD PTR [rbp-0x40]
+ 319:	b8 00 00 00 00       	mov    eax,0x0
+ 31e:	29 d0                	sub    eax,edx
+ 320:	01 c0                	add    eax,eax
+ 322:	8d 14 01             	lea    edx,[rcx+rax*1]
+ 325:	8b 45 c8             	mov    eax,DWORD PTR [rbp-0x38]
+ 328:	01 c0                	add    eax,eax
+ 32a:	01 d0                	add    eax,edx
+ 32c:	2b 45 cc             	sub    eax,DWORD PTR [rbp-0x34]
+ 32f:	89 c2                	mov    edx,eax
+ 331:	8b 45 d4             	mov    eax,DWORD PTR [rbp-0x2c]
+ 334:	01 d0                	add    eax,edx
+ 336:	89 45 d8             	mov    DWORD PTR [rbp-0x28],eax
+ 339:	8b 45 b8             	mov    eax,DWORD PTR [rbp-0x48]
+ 33c:	8d 14 00             	lea    edx,[rax+rax*1]
+ 33f:	8b 45 b4             	mov    eax,DWORD PTR [rbp-0x4c]
+ 342:	01 c2                	add    edx,eax
+ 344:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+ 347:	01 d0                	add    eax,edx
+ 349:	2b 45 cc             	sub    eax,DWORD PTR [rbp-0x34]
+ 34c:	89 c1                	mov    ecx,eax
+ 34e:	8b 55 d0             	mov    edx,DWORD PTR [rbp-0x30]
+ 351:	b8 00 00 00 00       	mov    eax,0x0
+ 356:	29 d0                	sub    eax,edx
+ 358:	01 c0                	add    eax,eax
+ 35a:	01 c8                	add    eax,ecx
+ 35c:	2b 45 d4             	sub    eax,DWORD PTR [rbp-0x2c]
+ 35f:	89 45 dc             	mov    DWORD PTR [rbp-0x24],eax
+ 362:	8b 45 d8             	mov    eax,DWORD PTR [rbp-0x28]
+ 365:	89 c2                	mov    edx,eax
+ 367:	f7 da                	neg    edx
+ 369:	0f 48 d0             	cmovs  edx,eax
+ 36c:	8b 45 dc             	mov    eax,DWORD PTR [rbp-0x24]
+ 36f:	89 c1                	mov    ecx,eax
+ 371:	f7 d9                	neg    ecx
+ 373:	0f 49 c1             	cmovns eax,ecx
+ 376:	01 d0                	add    eax,edx
+ 378:	89 45 b0             	mov    DWORD PTR [rbp-0x50],eax
+ 37b:	81 7d b0 ff 00 00 00 	cmp    DWORD PTR [rbp-0x50],0xff
+ 382:	7e 07                	jle    38b <_Z21performSobelOperationRN2cv3MatE+0x1e5>
+ 384:	c7 45 b0 ff 00 00 00 	mov    DWORD PTR [rbp-0x50],0xff
+ 38b:	8b 55 a8             	mov    edx,DWORD PTR [rbp-0x58]
+ 38e:	48 8b 45 98          	mov    rax,QWORD PTR [rbp-0x68]
+ 392:	89 d6                	mov    esi,edx
+ 394:	48 89 c7             	mov    rdi,rax
+ 397:	e8 00 00 00 00       	call   39c <_Z21performSobelOperationRN2cv3MatE+0x1f6>
+ 39c:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+ 3a0:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+ 3a3:	48 63 d0             	movsxd rdx,eax
+ 3a6:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+ 3aa:	48 01 d0             	add    rax,rdx
+ 3ad:	8b 55 b0             	mov    edx,DWORD PTR [rbp-0x50]
+ 3b0:	88 10                	mov    BYTE PTR [rax],dl
+ 3b2:	83 45 ac 01          	add    DWORD PTR [rbp-0x54],0x1
+ 3b6:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 3ba:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+ 3bd:	83 e8 01             	sub    eax,0x1
+ 3c0:	39 45 ac             	cmp    DWORD PTR [rbp-0x54],eax
+ 3c3:	0f 8c 6d fe ff ff    	jl     236 <_Z21performSobelOperationRN2cv3MatE+0x90>
+ 3c9:	83 45 a8 01          	add    DWORD PTR [rbp-0x58],0x1
+ 3cd:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 3d1:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+ 3d4:	83 e8 01             	sub    eax,0x1
+ 3d7:	39 45 a8             	cmp    DWORD PTR [rbp-0x58],eax
+ 3da:	0f 8c 05 fe ff ff    	jl     1e5 <_Z21performSobelOperationRN2cv3MatE+0x3f>
+ 3e0:	48 8b 45 98          	mov    rax,QWORD PTR [rbp-0x68]
+ 3e4:	c9                   	leave
+ 3e5:	c3                   	ret
+
+00000000000003e6 <main>:
+ 3e6:	f3 0f 1e fa          	endbr64
+ 3ea:	55                   	push   rbp
+ 3eb:	48 89 e5             	mov    rbp,rsp
+ 3ee:	41 54                	push   r12
+ 3f0:	53                   	push   rbx
+ 3f1:	48 81 ec 10 02 00 00 	sub    rsp,0x210
+ 3f8:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+ 3ff:	00 00 
+ 401:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+ 405:	31 c0                	xor    eax,eax
+ 407:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 40e:	48 89 85 58 fe ff ff 	mov    QWORD PTR [rbp-0x1a8],rax
+ 415:	90                   	nop
+ 416:	90                   	nop
+ 417:	48 8d 95 70 fe ff ff 	lea    rdx,[rbp-0x190]
+ 41e:	48 8d 0d 00 00 00 00 	lea    rcx,[rip+0x0]        # 425 <main+0x3f>
+ 425:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 429:	48 89 ce             	mov    rsi,rcx
+ 42c:	48 89 c7             	mov    rdi,rax
+ 42f:	e8 00 00 00 00       	call   434 <main+0x4e>
+ 434:	48 8d 4d 80          	lea    rcx,[rbp-0x80]
+ 438:	48 8d 85 90 fe ff ff 	lea    rax,[rbp-0x170]
+ 43f:	ba 00 00 00 00       	mov    edx,0x0
+ 444:	48 89 ce             	mov    rsi,rcx
+ 447:	48 89 c7             	mov    rdi,rax
+ 44a:	e8 00 00 00 00       	call   44f <main+0x69>
+ 44f:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 453:	48 89 c7             	mov    rdi,rax
+ 456:	e8 00 00 00 00       	call   45b <main+0x75>
+ 45b:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 462:	48 89 c7             	mov    rdi,rax
+ 465:	e8 00 00 00 00       	call   46a <main+0x84>
+ 46a:	90                   	nop
+ 46b:	48 8d 85 90 fe ff ff 	lea    rax,[rbp-0x170]
+ 472:	48 89 c7             	mov    rdi,rax
+ 475:	e8 00 00 00 00       	call   47a <main+0x94>
+ 47a:	83 f0 01             	xor    eax,0x1
+ 47d:	84 c0                	test   al,al
+ 47f:	74 23                	je     4a4 <main+0xbe>
+ 481:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 488 <main+0xa2>
+ 488:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 48f <main+0xa9>
+ 48f:	48 89 d6             	mov    rsi,rdx
+ 492:	48 89 c7             	mov    rdi,rax
+ 495:	e8 00 00 00 00       	call   49a <main+0xb4>
+ 49a:	bb 01 00 00 00       	mov    ebx,0x1
+ 49f:	e9 bf 05 00 00       	jmp    a63 <main+0x67d>
+ 4a4:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 4ab:	48 89 85 60 fe ff ff 	mov    QWORD PTR [rbp-0x1a0],rax
+ 4b2:	90                   	nop
+ 4b3:	90                   	nop
+ 4b4:	48 8d 95 70 fe ff ff 	lea    rdx,[rbp-0x190]
+ 4bb:	48 8d 0d 00 00 00 00 	lea    rcx,[rip+0x0]        # 4c2 <main+0xdc>
+ 4c2:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 4c6:	48 89 ce             	mov    rsi,rcx
+ 4c9:	48 89 c7             	mov    rdi,rax
+ 4cc:	e8 00 00 00 00       	call   4d1 <main+0xeb>
+ 4d1:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 4d5:	be 00 00 00 00       	mov    esi,0x0
+ 4da:	48 89 c7             	mov    rdi,rax
+ 4dd:	e8 00 00 00 00       	call   4e2 <main+0xfc>
+ 4e2:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 4e6:	48 89 c7             	mov    rdi,rax
+ 4e9:	e8 00 00 00 00       	call   4ee <main+0x108>
+ 4ee:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 4f5:	48 89 c7             	mov    rdi,rax
+ 4f8:	e8 00 00 00 00       	call   4fd <main+0x117>
+ 4fd:	90                   	nop
+ 4fe:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 505:	48 89 85 68 fe ff ff 	mov    QWORD PTR [rbp-0x198],rax
+ 50c:	90                   	nop
+ 50d:	90                   	nop
+ 50e:	48 8d 95 70 fe ff ff 	lea    rdx,[rbp-0x190]
+ 515:	48 8d 0d 00 00 00 00 	lea    rcx,[rip+0x0]        # 51c <main+0x136>
+ 51c:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 520:	48 89 ce             	mov    rsi,rcx
+ 523:	48 89 c7             	mov    rdi,rax
+ 526:	e8 00 00 00 00       	call   52b <main+0x145>
+ 52b:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 532 <main+0x14c>
+ 532:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 536:	66 48 0f 6e c2       	movq   xmm0,rdx
+ 53b:	be 00 00 00 00       	mov    esi,0x0
+ 540:	48 89 c7             	mov    rdi,rax
+ 543:	e8 00 00 00 00       	call   548 <main+0x162>
+ 548:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 54c:	48 89 c7             	mov    rdi,rax
+ 54f:	e8 00 00 00 00       	call   554 <main+0x16e>
+ 554:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 55b:	48 89 c7             	mov    rdi,rax
+ 55e:	e8 00 00 00 00       	call   563 <main+0x17d>
+ 563:	90                   	nop
+ 564:	48 8d 85 c0 fe ff ff 	lea    rax,[rbp-0x140]
+ 56b:	48 89 c7             	mov    rdi,rax
+ 56e:	e8 00 00 00 00       	call   573 <main+0x18d>
+ 573:	e8 00 00 00 00       	call   578 <main+0x192>
+ 578:	48 89 85 00 fe ff ff 	mov    QWORD PTR [rbp-0x200],rax
+ 57f:	48 c7 85 e8 fd ff ff 	mov    QWORD PTR [rbp-0x218],0x0
+ 586:	00 00 00 00 
+ 58a:	48 c7 85 08 fe ff ff 	mov    QWORD PTR [rbp-0x1f8],0x320
+ 591:	20 03 00 00 
+ 595:	48 c7 85 f0 fd ff ff 	mov    QWORD PTR [rbp-0x210],0x0
+ 59c:	00 00 00 00 
+ 5a0:	48 c7 85 f8 fd ff ff 	mov    QWORD PTR [rbp-0x208],0x0
+ 5a7:	00 00 00 00 
+ 5ab:	e9 a0 00 00 00       	jmp    650 <main+0x26a>
+ 5b0:	e8 00 00 00 00       	call   5b5 <main+0x1cf>
+ 5b5:	48 89 85 40 fe ff ff 	mov    QWORD PTR [rbp-0x1c0],rax
+ 5bc:	48 8d 85 20 ff ff ff 	lea    rax,[rbp-0xe0]
+ 5c3:	48 8d 95 c0 fe ff ff 	lea    rdx,[rbp-0x140]
+ 5ca:	48 89 d6             	mov    rsi,rdx
+ 5cd:	48 89 c7             	mov    rdi,rax
+ 5d0:	e8 00 00 00 00       	call   5d5 <main+0x1ef>
+ 5d5:	e8 00 00 00 00       	call   5da <main+0x1f4>
+ 5da:	48 89 85 48 fe ff ff 	mov    QWORD PTR [rbp-0x1b8],rax
+ 5e1:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 5e5:	48 8d 95 20 ff ff ff 	lea    rdx,[rbp-0xe0]
+ 5ec:	48 89 d6             	mov    rsi,rdx
+ 5ef:	48 89 c7             	mov    rdi,rax
+ 5f2:	e8 00 00 00 00       	call   5f7 <main+0x211>
+ 5f7:	e8 00 00 00 00       	call   5fc <main+0x216>
+ 5fc:	48 89 85 50 fe ff ff 	mov    QWORD PTR [rbp-0x1b0],rax
+ 603:	48 8b 85 48 fe ff ff 	mov    rax,QWORD PTR [rbp-0x1b8]
+ 60a:	48 2b 85 40 fe ff ff 	sub    rax,QWORD PTR [rbp-0x1c0]
+ 611:	48 01 85 f0 fd ff ff 	add    QWORD PTR [rbp-0x210],rax
+ 618:	48 8b 85 50 fe ff ff 	mov    rax,QWORD PTR [rbp-0x1b0]
+ 61f:	48 2b 85 48 fe ff ff 	sub    rax,QWORD PTR [rbp-0x1b8]
+ 626:	48 01 85 f8 fd ff ff 	add    QWORD PTR [rbp-0x208],rax
+ 62d:	48 83 85 e8 fd ff ff 	add    QWORD PTR [rbp-0x218],0x1
+ 634:	01 
+ 635:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ 639:	48 89 c7             	mov    rdi,rax
+ 63c:	e8 00 00 00 00       	call   641 <main+0x25b>
+ 641:	48 8d 85 20 ff ff ff 	lea    rax,[rbp-0xe0]
+ 648:	48 89 c7             	mov    rdi,rax
+ 64b:	e8 00 00 00 00       	call   650 <main+0x26a>
+ 650:	48 8d 95 c0 fe ff ff 	lea    rdx,[rbp-0x140]
+ 657:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 65e:	48 89 d6             	mov    rsi,rdx
+ 661:	48 89 c7             	mov    rdi,rax
+ 664:	e8 00 00 00 00       	call   669 <main+0x283>
+ 669:	bb 01 00 00 00       	mov    ebx,0x1
+ 66e:	48 8d 95 70 fe ff ff 	lea    rdx,[rbp-0x190]
+ 675:	48 8d 85 90 fe ff ff 	lea    rax,[rbp-0x170]
+ 67c:	48 89 d6             	mov    rsi,rdx
+ 67f:	48 89 c7             	mov    rdi,rax
+ 682:	e8 00 00 00 00       	call   687 <main+0x2a1>
+ 687:	84 c0                	test   al,al
+ 689:	74 15                	je     6a0 <main+0x2ba>
+ 68b:	48 81 bd e8 fd ff ff 	cmp    QWORD PTR [rbp-0x218],0x31f
+ 692:	1f 03 00 00 
+ 696:	7f 08                	jg     6a0 <main+0x2ba>
+ 698:	41 bc 01 00 00 00    	mov    r12d,0x1
+ 69e:	eb 06                	jmp    6a6 <main+0x2c0>
+ 6a0:	41 bc 00 00 00 00    	mov    r12d,0x0
+ 6a6:	84 db                	test   bl,bl
+ 6a8:	74 0f                	je     6b9 <main+0x2d3>
+ 6aa:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ 6b1:	48 89 c7             	mov    rdi,rax
+ 6b4:	e8 00 00 00 00       	call   6b9 <main+0x2d3>
+ 6b9:	45 84 e4             	test   r12b,r12b
+ 6bc:	0f 85 ee fe ff ff    	jne    5b0 <main+0x1ca>
+ 6c2:	e8 00 00 00 00       	call   6c7 <main+0x2e1>
+ 6c7:	48 89 85 10 fe ff ff 	mov    QWORD PTR [rbp-0x1f0],rax
+ 6ce:	e8 00 00 00 00       	call   6d3 <main+0x2ed>
+ 6d3:	66 48 0f 7e c0       	movq   rax,xmm0
+ 6d8:	48 89 85 18 fe ff ff 	mov    QWORD PTR [rbp-0x1e8],rax
+ 6df:	48 8b 85 10 fe ff ff 	mov    rax,QWORD PTR [rbp-0x1f0]
+ 6e6:	48 2b 85 00 fe ff ff 	sub    rax,QWORD PTR [rbp-0x200]
+ 6ed:	66 0f ef c0          	pxor   xmm0,xmm0
+ 6f1:	f2 48 0f 2a c0       	cvtsi2sd xmm0,rax
+ 6f6:	f2 0f 5e 85 18 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e8]
+ 6fd:	ff 
+ 6fe:	f2 0f 11 85 20 fe ff 	movsd  QWORD PTR [rbp-0x1e0],xmm0
+ 705:	ff 
+ 706:	66 0f ef c0          	pxor   xmm0,xmm0
+ 70a:	f2 48 0f 2a 85 e8 fd 	cvtsi2sd xmm0,QWORD PTR [rbp-0x218]
+ 711:	ff ff 
+ 713:	f2 0f 5e 85 20 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e0]
+ 71a:	ff 
+ 71b:	f2 0f 11 85 28 fe ff 	movsd  QWORD PTR [rbp-0x1d8],xmm0
+ 722:	ff 
+ 723:	48 8b 85 f0 fd ff ff 	mov    rax,QWORD PTR [rbp-0x210]
+ 72a:	48 99                	cqo
+ 72c:	48 f7 bd e8 fd ff ff 	idiv   QWORD PTR [rbp-0x218]
+ 733:	66 0f ef c0          	pxor   xmm0,xmm0
+ 737:	f2 48 0f 2a c0       	cvtsi2sd xmm0,rax
+ 73c:	f2 0f 5e 85 18 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e8]
+ 743:	ff 
+ 744:	f2 0f 11 85 30 fe ff 	movsd  QWORD PTR [rbp-0x1d0],xmm0
+ 74b:	ff 
+ 74c:	48 8b 85 f8 fd ff ff 	mov    rax,QWORD PTR [rbp-0x208]
+ 753:	48 99                	cqo
+ 755:	48 f7 bd e8 fd ff ff 	idiv   QWORD PTR [rbp-0x218]
+ 75c:	66 0f ef c0          	pxor   xmm0,xmm0
+ 760:	f2 48 0f 2a c0       	cvtsi2sd xmm0,rax
+ 765:	f2 0f 5e 85 18 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e8]
+ 76c:	ff 
+ 76d:	f2 0f 11 85 38 fe ff 	movsd  QWORD PTR [rbp-0x1c8],xmm0
+ 774:	ff 
+ 775:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 77c <main+0x396>
+ 77c:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 783 <main+0x39d>
+ 783:	48 89 d6             	mov    rsi,rdx
+ 786:	48 89 c7             	mov    rdi,rax
+ 789:	e8 00 00 00 00       	call   78e <main+0x3a8>
+ 78e:	48 89 c2             	mov    rdx,rax
+ 791:	48 8b 85 28 fe ff ff 	mov    rax,QWORD PTR [rbp-0x1d8]
+ 798:	66 48 0f 6e c0       	movq   xmm0,rax
+ 79d:	48 89 d7             	mov    rdi,rdx
+ 7a0:	e8 00 00 00 00       	call   7a5 <main+0x3bf>
+ 7a5:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 7ac <main+0x3c6>
+ 7ac:	48 89 d6             	mov    rsi,rdx
+ 7af:	48 89 c7             	mov    rdi,rax
+ 7b2:	e8 00 00 00 00       	call   7b7 <main+0x3d1>
+ 7b7:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 7be <main+0x3d8>
+ 7be:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 7c5 <main+0x3df>
+ 7c5:	48 89 d6             	mov    rsi,rdx
+ 7c8:	48 89 c7             	mov    rdi,rax
+ 7cb:	e8 00 00 00 00       	call   7d0 <main+0x3ea>
+ 7d0:	48 89 c2             	mov    rdx,rax
+ 7d3:	f2 0f 10 8d 30 fe ff 	movsd  xmm1,QWORD PTR [rbp-0x1d0]
+ 7da:	ff 
+ 7db:	f2 0f 10 05 00 00 00 	movsd  xmm0,QWORD PTR [rip+0x0]        # 7e3 <main+0x3fd>
+ 7e2:	00 
+ 7e3:	f2 0f 59 c8          	mulsd  xmm1,xmm0
+ 7e7:	66 48 0f 7e c8       	movq   rax,xmm1
+ 7ec:	66 48 0f 6e c0       	movq   xmm0,rax
+ 7f1:	48 89 d7             	mov    rdi,rdx
+ 7f4:	e8 00 00 00 00       	call   7f9 <main+0x413>
+ 7f9:	48 89 c2             	mov    rdx,rax
+ 7fc:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 803 <main+0x41d>
+ 803:	48 89 c6             	mov    rsi,rax
+ 806:	48 89 d7             	mov    rdi,rdx
+ 809:	e8 00 00 00 00       	call   80e <main+0x428>
+ 80e:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 815 <main+0x42f>
+ 815:	48 89 d6             	mov    rsi,rdx
+ 818:	48 89 c7             	mov    rdi,rax
+ 81b:	e8 00 00 00 00       	call   820 <main+0x43a>
+ 820:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 827 <main+0x441>
+ 827:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 82e <main+0x448>
+ 82e:	48 89 d6             	mov    rsi,rdx
+ 831:	48 89 c7             	mov    rdi,rax
+ 834:	e8 00 00 00 00       	call   839 <main+0x453>
+ 839:	48 89 c2             	mov    rdx,rax
+ 83c:	f2 0f 10 8d 38 fe ff 	movsd  xmm1,QWORD PTR [rbp-0x1c8]
+ 843:	ff 
+ 844:	f2 0f 10 05 00 00 00 	movsd  xmm0,QWORD PTR [rip+0x0]        # 84c <main+0x466>
+ 84b:	00 
+ 84c:	f2 0f 59 c8          	mulsd  xmm1,xmm0
+ 850:	66 48 0f 7e c8       	movq   rax,xmm1
+ 855:	66 48 0f 6e c0       	movq   xmm0,rax
+ 85a:	48 89 d7             	mov    rdi,rdx
+ 85d:	e8 00 00 00 00       	call   862 <main+0x47c>
+ 862:	48 89 c2             	mov    rdx,rax
+ 865:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 86c <main+0x486>
+ 86c:	48 89 c6             	mov    rsi,rax
+ 86f:	48 89 d7             	mov    rdi,rdx
+ 872:	e8 00 00 00 00       	call   877 <main+0x491>
+ 877:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 87e <main+0x498>
+ 87e:	48 89 d6             	mov    rsi,rdx
+ 881:	48 89 c7             	mov    rdi,rax
+ 884:	e8 00 00 00 00       	call   889 <main+0x4a3>
+ 889:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 890 <main+0x4aa>
+ 890:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 897 <main+0x4b1>
+ 897:	48 89 d6             	mov    rsi,rdx
+ 89a:	48 89 c7             	mov    rdi,rax
+ 89d:	e8 00 00 00 00       	call   8a2 <main+0x4bc>
+ 8a2:	48 89 c2             	mov    rdx,rax
+ 8a5:	66 0f ef d2          	pxor   xmm2,xmm2
+ 8a9:	f2 48 0f 2a 95 e8 fd 	cvtsi2sd xmm2,QWORD PTR [rbp-0x218]
+ 8b0:	ff ff 
+ 8b2:	f2 0f 10 85 20 fe ff 	movsd  xmm0,QWORD PTR [rbp-0x1e0]
+ 8b9:	ff 
+ 8ba:	66 0f 28 c8          	movapd xmm1,xmm0
+ 8be:	f2 0f 5e ca          	divsd  xmm1,xmm2
+ 8c2:	f2 0f 10 05 00 00 00 	movsd  xmm0,QWORD PTR [rip+0x0]        # 8ca <main+0x4e4>
+ 8c9:	00 
+ 8ca:	f2 0f 59 c8          	mulsd  xmm1,xmm0
+ 8ce:	66 48 0f 7e c8       	movq   rax,xmm1
+ 8d3:	66 48 0f 6e c0       	movq   xmm0,rax
+ 8d8:	48 89 d7             	mov    rdi,rdx
+ 8db:	e8 00 00 00 00       	call   8e0 <main+0x4fa>
+ 8e0:	48 89 c2             	mov    rdx,rax
+ 8e3:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 8ea <main+0x504>
+ 8ea:	48 89 c6             	mov    rsi,rax
+ 8ed:	48 89 d7             	mov    rdi,rdx
+ 8f0:	e8 00 00 00 00       	call   8f5 <main+0x50f>
+ 8f5:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 8fc <main+0x516>
+ 8fc:	48 89 d6             	mov    rsi,rdx
+ 8ff:	48 89 c7             	mov    rdi,rax
+ 902:	e8 00 00 00 00       	call   907 <main+0x521>
+ 907:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 90e <main+0x528>
+ 90e:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 915 <main+0x52f>
+ 915:	48 89 d6             	mov    rsi,rdx
+ 918:	48 89 c7             	mov    rdi,rax
+ 91b:	e8 00 00 00 00       	call   920 <main+0x53a>
+ 920:	48 89 c2             	mov    rdx,rax
+ 923:	66 0f ef c0          	pxor   xmm0,xmm0
+ 927:	f2 48 0f 2a 85 f0 fd 	cvtsi2sd xmm0,QWORD PTR [rbp-0x210]
+ 92e:	ff ff 
+ 930:	f2 0f 5e 85 18 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e8]
+ 937:	ff 
+ 938:	66 48 0f 7e c0       	movq   rax,xmm0
+ 93d:	66 48 0f 6e c0       	movq   xmm0,rax
+ 942:	48 89 d7             	mov    rdi,rdx
+ 945:	e8 00 00 00 00       	call   94a <main+0x564>
+ 94a:	48 89 c2             	mov    rdx,rax
+ 94d:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 954 <main+0x56e>
+ 954:	48 89 c6             	mov    rsi,rax
+ 957:	48 89 d7             	mov    rdi,rdx
+ 95a:	e8 00 00 00 00       	call   95f <main+0x579>
+ 95f:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 966 <main+0x580>
+ 966:	48 89 d6             	mov    rsi,rdx
+ 969:	48 89 c7             	mov    rdi,rax
+ 96c:	e8 00 00 00 00       	call   971 <main+0x58b>
+ 971:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 978 <main+0x592>
+ 978:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 97f <main+0x599>
+ 97f:	48 89 d6             	mov    rsi,rdx
+ 982:	48 89 c7             	mov    rdi,rax
+ 985:	e8 00 00 00 00       	call   98a <main+0x5a4>
+ 98a:	48 89 c2             	mov    rdx,rax
+ 98d:	66 0f ef c0          	pxor   xmm0,xmm0
+ 991:	f2 48 0f 2a 85 f8 fd 	cvtsi2sd xmm0,QWORD PTR [rbp-0x208]
+ 998:	ff ff 
+ 99a:	f2 0f 5e 85 18 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e8]
+ 9a1:	ff 
+ 9a2:	66 48 0f 7e c0       	movq   rax,xmm0
+ 9a7:	66 48 0f 6e c0       	movq   xmm0,rax
+ 9ac:	48 89 d7             	mov    rdi,rdx
+ 9af:	e8 00 00 00 00       	call   9b4 <main+0x5ce>
+ 9b4:	48 89 c2             	mov    rdx,rax
+ 9b7:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 9be <main+0x5d8>
+ 9be:	48 89 c6             	mov    rsi,rax
+ 9c1:	48 89 d7             	mov    rdi,rdx
+ 9c4:	e8 00 00 00 00       	call   9c9 <main+0x5e3>
+ 9c9:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # 9d0 <main+0x5ea>
+ 9d0:	48 89 d6             	mov    rsi,rdx
+ 9d3:	48 89 c7             	mov    rdi,rax
+ 9d6:	e8 00 00 00 00       	call   9db <main+0x5f5>
+ 9db:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 9e2 <main+0x5fc>
+ 9e2:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 9e9 <main+0x603>
+ 9e9:	48 89 d6             	mov    rsi,rdx
+ 9ec:	48 89 c7             	mov    rdi,rax
+ 9ef:	e8 00 00 00 00       	call   9f4 <main+0x60e>
+ 9f4:	48 89 c2             	mov    rdx,rax
+ 9f7:	48 8b 85 10 fe ff ff 	mov    rax,QWORD PTR [rbp-0x1f0]
+ 9fe:	48 2b 85 00 fe ff ff 	sub    rax,QWORD PTR [rbp-0x200]
+ a05:	66 0f ef c0          	pxor   xmm0,xmm0
+ a09:	f2 48 0f 2a c0       	cvtsi2sd xmm0,rax
+ a0e:	f2 0f 5e 85 18 fe ff 	divsd  xmm0,QWORD PTR [rbp-0x1e8]
+ a15:	ff 
+ a16:	66 48 0f 7e c0       	movq   rax,xmm0
+ a1b:	66 48 0f 6e c0       	movq   xmm0,rax
+ a20:	48 89 d7             	mov    rdi,rdx
+ a23:	e8 00 00 00 00       	call   a28 <main+0x642>
+ a28:	48 89 c2             	mov    rdx,rax
+ a2b:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # a32 <main+0x64c>
+ a32:	48 89 c6             	mov    rsi,rax
+ a35:	48 89 d7             	mov    rdi,rdx
+ a38:	e8 00 00 00 00       	call   a3d <main+0x657>
+ a3d:	48 8b 15 00 00 00 00 	mov    rdx,QWORD PTR [rip+0x0]        # a44 <main+0x65e>
+ a44:	48 89 d6             	mov    rsi,rdx
+ a47:	48 89 c7             	mov    rdi,rax
+ a4a:	e8 00 00 00 00       	call   a4f <main+0x669>
+ a4f:	bb 00 00 00 00       	mov    ebx,0x0
+ a54:	48 8d 85 c0 fe ff ff 	lea    rax,[rbp-0x140]
+ a5b:	48 89 c7             	mov    rdi,rax
+ a5e:	e8 00 00 00 00       	call   a63 <main+0x67d>
+ a63:	48 8d 85 90 fe ff ff 	lea    rax,[rbp-0x170]
+ a6a:	48 89 c7             	mov    rdi,rax
+ a6d:	e8 00 00 00 00       	call   a72 <main+0x68c>
+ a72:	89 d8                	mov    eax,ebx
+ a74:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+ a78:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+ a7f:	00 00 
+ a81:	0f 84 4d 01 00 00    	je     bd4 <main+0x7ee>
+ a87:	e9 43 01 00 00       	jmp    bcf <main+0x7e9>
+ a8c:	f3 0f 1e fa          	endbr64
+ a90:	48 89 c3             	mov    rbx,rax
+ a93:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ a97:	48 89 c7             	mov    rdi,rax
+ a9a:	e8 00 00 00 00       	call   a9f <main+0x6b9>
+ a9f:	eb 07                	jmp    aa8 <main+0x6c2>
+ aa1:	f3 0f 1e fa          	endbr64
+ aa5:	48 89 c3             	mov    rbx,rax
+ aa8:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ aaf:	48 89 c7             	mov    rdi,rax
+ ab2:	e8 00 00 00 00       	call   ab7 <main+0x6d1>
+ ab7:	90                   	nop
+ ab8:	48 89 d8             	mov    rax,rbx
+ abb:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+ abf:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+ ac6:	00 00 
+ ac8:	74 05                	je     acf <main+0x6e9>
+ aca:	e8 00 00 00 00       	call   acf <main+0x6e9>
+ acf:	48 89 c7             	mov    rdi,rax
+ ad2:	e8 00 00 00 00       	call   ad7 <main+0x6f1>
+ ad7:	f3 0f 1e fa          	endbr64
+ adb:	48 89 c3             	mov    rbx,rax
+ ade:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ ae2:	48 89 c7             	mov    rdi,rax
+ ae5:	e8 00 00 00 00       	call   aea <main+0x704>
+ aea:	eb 07                	jmp    af3 <main+0x70d>
+ aec:	f3 0f 1e fa          	endbr64
+ af0:	48 89 c3             	mov    rbx,rax
+ af3:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ afa:	48 89 c7             	mov    rdi,rax
+ afd:	e8 00 00 00 00       	call   b02 <main+0x71c>
+ b02:	90                   	nop
+ b03:	e9 99 00 00 00       	jmp    ba1 <main+0x7bb>
+ b08:	f3 0f 1e fa          	endbr64
+ b0c:	48 89 c3             	mov    rbx,rax
+ b0f:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ b13:	48 89 c7             	mov    rdi,rax
+ b16:	e8 00 00 00 00       	call   b1b <main+0x735>
+ b1b:	eb 07                	jmp    b24 <main+0x73e>
+ b1d:	f3 0f 1e fa          	endbr64
+ b21:	48 89 c3             	mov    rbx,rax
+ b24:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ b2b:	48 89 c7             	mov    rdi,rax
+ b2e:	e8 00 00 00 00       	call   b33 <main+0x74d>
+ b33:	90                   	nop
+ b34:	eb 6b                	jmp    ba1 <main+0x7bb>
+ b36:	f3 0f 1e fa          	endbr64
+ b3a:	48 89 c3             	mov    rbx,rax
+ b3d:	48 8d 45 80          	lea    rax,[rbp-0x80]
+ b41:	48 89 c7             	mov    rdi,rax
+ b44:	e8 00 00 00 00       	call   b49 <main+0x763>
+ b49:	eb 07                	jmp    b52 <main+0x76c>
+ b4b:	f3 0f 1e fa          	endbr64
+ b4f:	48 89 c3             	mov    rbx,rax
+ b52:	48 8d 85 20 ff ff ff 	lea    rax,[rbp-0xe0]
+ b59:	48 89 c7             	mov    rdi,rax
+ b5c:	e8 00 00 00 00       	call   b61 <main+0x77b>
+ b61:	eb 26                	jmp    b89 <main+0x7a3>
+ b63:	f3 0f 1e fa          	endbr64
+ b67:	49 89 c4             	mov    r12,rax
+ b6a:	84 db                	test   bl,bl
+ b6c:	74 0f                	je     b7d <main+0x797>
+ b6e:	48 8d 85 70 fe ff ff 	lea    rax,[rbp-0x190]
+ b75:	48 89 c7             	mov    rdi,rax
+ b78:	e8 00 00 00 00       	call   b7d <main+0x797>
+ b7d:	4c 89 e3             	mov    rbx,r12
+ b80:	eb 07                	jmp    b89 <main+0x7a3>
+ b82:	f3 0f 1e fa          	endbr64
+ b86:	48 89 c3             	mov    rbx,rax
+ b89:	48 8d 85 c0 fe ff ff 	lea    rax,[rbp-0x140]
+ b90:	48 89 c7             	mov    rdi,rax
+ b93:	e8 00 00 00 00       	call   b98 <main+0x7b2>
+ b98:	eb 07                	jmp    ba1 <main+0x7bb>
+ b9a:	f3 0f 1e fa          	endbr64
+ b9e:	48 89 c3             	mov    rbx,rax
+ ba1:	48 8d 85 90 fe ff ff 	lea    rax,[rbp-0x170]
+ ba8:	48 89 c7             	mov    rdi,rax
+ bab:	e8 00 00 00 00       	call   bb0 <main+0x7ca>
+ bb0:	48 89 d8             	mov    rax,rbx
+ bb3:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+ bb7:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+ bbe:	00 00 
+ bc0:	74 05                	je     bc7 <main+0x7e1>
+ bc2:	e8 00 00 00 00       	call   bc7 <main+0x7e1>
+ bc7:	48 89 c7             	mov    rdi,rax
+ bca:	e8 00 00 00 00       	call   bcf <main+0x7e9>
+ bcf:	e8 00 00 00 00       	call   bd4 <main+0x7ee>
+ bd4:	48 81 c4 10 02 00 00 	add    rsp,0x210
+ bdb:	5b                   	pop    rbx
+ bdc:	41 5c                	pop    r12
+ bde:	5d                   	pop    rbp
+ bdf:	c3                   	ret
+
+Disassembly of section .text._ZNSt11char_traitsIcE6assignERcRKc:
+
+0000000000000000 <_ZNSt11char_traitsIcE6assignERcRKc>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  14:	0f b6 10             	movzx  edx,BYTE PTR [rax]
+  17:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1b:	88 10                	mov    BYTE PTR [rax],dl
+  1d:	90                   	nop
+  1e:	5d                   	pop    rbp
+  1f:	c3                   	ret
+
+Disassembly of section .text._ZNSt11char_traitsIcE6lengthEPKc:
+
+0000000000000000 <_ZNSt11char_traitsIcE6lengthEPKc>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	b8 00 00 00 00       	mov    eax,0x0
+  15:	84 c0                	test   al,al
+  17:	74 0e                	je     27 <_ZNSt11char_traitsIcE6lengthEPKc+0x27>
+  19:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1d:	48 89 c7             	mov    rdi,rax
+  20:	e8 00 00 00 00       	call   25 <_ZNSt11char_traitsIcE6lengthEPKc+0x25>
+  25:	eb 0d                	jmp    34 <_ZNSt11char_traitsIcE6lengthEPKc+0x34>
+  27:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  2b:	48 89 c7             	mov    rdi,rax
+  2e:	e8 00 00 00 00       	call   33 <_ZNSt11char_traitsIcE6lengthEPKc+0x33>
+  33:	90                   	nop
+  34:	c9                   	leave
+  35:	c3                   	ret
+
+Disassembly of section .text._ZNSt11char_traitsIcE4copyEPcPKcm:
+
+0000000000000000 <_ZNSt11char_traitsIcE4copyEPcPKcm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 20          	sub    rsp,0x20
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  14:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+  18:	48 83 7d e8 00       	cmp    QWORD PTR [rbp-0x18],0x0
+  1d:	75 06                	jne    25 <_ZNSt11char_traitsIcE4copyEPcPKcm+0x25>
+  1f:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  23:	eb 1e                	jmp    43 <_ZNSt11char_traitsIcE4copyEPcPKcm+0x43>
+  25:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+  29:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  2d:	48 89 d1             	mov    rcx,rdx
+  30:	48 89 c6             	mov    rsi,rax
+  33:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  37:	48 89 c2             	mov    rdx,rax
+  3a:	48 89 cf             	mov    rdi,rcx
+  3d:	e8 00 00 00 00       	call   42 <_ZNSt11char_traitsIcE4copyEPcPKcm+0x42>
+  42:	90                   	nop
+  43:	c9                   	leave
+  44:	c3                   	ret
+
+Disassembly of section .text._ZN2cv11_InputArray4initEiPKv:
+
+0000000000000000 <_ZN2cv11_InputArray4initEiPKv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+   f:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+  13:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  17:	8b 55 f4             	mov    edx,DWORD PTR [rbp-0xc]
+  1a:	89 10                	mov    DWORD PTR [rax],edx
+  1c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  20:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  24:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+  28:	90                   	nop
+  29:	5d                   	pop    rbp
+  2a:	c3                   	ret
+
+Disassembly of section .text._ZN2cv11_InputArrayC2Ev:
+
+0000000000000000 <_ZN2cv11_InputArrayC1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 83 c0 10          	add    rax,0x10
+  18:	48 89 c7             	mov    rdi,rax
+  1b:	e8 00 00 00 00       	call   20 <_ZN2cv11_InputArrayC1Ev+0x20>
+  20:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  24:	ba 00 00 00 00       	mov    edx,0x0
+  29:	be 00 00 00 00       	mov    esi,0x0
+  2e:	48 89 c7             	mov    rdi,rax
+  31:	e8 00 00 00 00       	call   36 <_ZN2cv11_InputArrayC1Ev+0x36>
+  36:	90                   	nop
+  37:	c9                   	leave
+  38:	c3                   	ret
+
+Disassembly of section .text._ZN2cv11_InputArrayD2Ev:
+
+0000000000000000 <_ZN2cv11_InputArrayD1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	90                   	nop
+   d:	5d                   	pop    rbp
+   e:	c3                   	ret
+
+Disassembly of section .text._ZN2cv12_OutputArrayC2ERNS_3MatE:
+
+0000000000000000 <_ZN2cv12_OutputArrayC1ERNS_3MatE>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  14:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  18:	48 89 c7             	mov    rdi,rax
+  1b:	e8 00 00 00 00       	call   20 <_ZN2cv12_OutputArrayC1ERNS_3MatE+0x20>
+  20:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  24:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  28:	be 00 00 01 02       	mov    esi,0x2010000
+  2d:	48 89 c7             	mov    rdi,rax
+  30:	e8 00 00 00 00       	call   35 <_ZN2cv12_OutputArrayC1ERNS_3MatE+0x35>
+  35:	90                   	nop
+  36:	c9                   	leave
+  37:	c3                   	ret
+
+Disassembly of section .text._ZN2cv12_OutputArrayD2Ev:
+
+0000000000000000 <_ZN2cv12_OutputArrayD1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 89 c7             	mov    rdi,rax
+  17:	e8 00 00 00 00       	call   1c <_ZN2cv12_OutputArrayD1Ev+0x1c>
+  1c:	90                   	nop
+  1d:	c9                   	leave
+  1e:	c3                   	ret
+
+Disassembly of section .text._ZSt3minImERKT_S2_S2_:
+
+0000000000000000 <_ZSt3minImERKT_S2_S2_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  14:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+  17:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1b:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  1e:	48 39 c2             	cmp    rdx,rax
+  21:	73 06                	jae    29 <_ZSt3minImERKT_S2_S2_+0x29>
+  23:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  27:	eb 04                	jmp    2d <_ZSt3minImERKT_S2_S2_+0x2d>
+  29:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  2d:	5d                   	pop    rbp
+  2e:	c3                   	ret
+
+Disassembly of section .text._ZN9__gnu_cxx11char_traitsIcE6lengthEPKc:
+
+0000000000000000 <_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 30          	sub    rsp,0x30
+   c:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  10:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+  17:	00 00 
+  19:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  1d:	31 c0                	xor    eax,eax
+  1f:	48 c7 45 f0 00 00 00 	mov    QWORD PTR [rbp-0x10],0x0
+  26:	00 
+  27:	eb 05                	jmp    2e <_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc+0x2e>
+  29:	48 83 45 f0 01       	add    QWORD PTR [rbp-0x10],0x1
+  2e:	c6 45 ef 00          	mov    BYTE PTR [rbp-0x11],0x0
+  32:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+  36:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  3a:	48 01 c2             	add    rdx,rax
+  3d:	48 8d 45 ef          	lea    rax,[rbp-0x11]
+  41:	48 89 c6             	mov    rsi,rax
+  44:	48 89 d7             	mov    rdi,rdx
+  47:	e8 00 00 00 00       	call   4c <_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc+0x4c>
+  4c:	83 f0 01             	xor    eax,0x1
+  4f:	84 c0                	test   al,al
+  51:	75 d6                	jne    29 <_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc+0x29>
+  53:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  57:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+  5b:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+  62:	00 00 
+  64:	74 05                	je     6b <_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc+0x6b>
+  66:	e8 00 00 00 00       	call   6b <_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc+0x6b>
+  6b:	c9                   	leave
+  6c:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderD2Ev:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderD1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 20          	sub    rsp,0x20
+   c:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  10:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  14:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  18:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1c:	48 89 c7             	mov    rdi,rax
+  1f:	e8 00 00 00 00       	call   24 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderD1Ev+0x24>
+  24:	90                   	nop
+  25:	90                   	nop
+  26:	c9                   	leave
+  27:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 89 c7             	mov    rdi,rax
+  17:	e8 00 00 00 00       	call   1c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev+0x1c>
+  1c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  20:	48 89 c7             	mov    rdi,rax
+  23:	e8 00 00 00 00       	call   28 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev+0x28>
+  28:	90                   	nop
+  29:	c9                   	leave
+  2a:	c3                   	ret
+
+Disassembly of section .text._ZN2cv5Size_IiEC2Ev:
+
+0000000000000000 <_ZN2cv5Size_IiEC1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  10:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+  16:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1a:	c7 40 04 00 00 00 00 	mov    DWORD PTR [rax+0x4],0x0
+  21:	90                   	nop
+  22:	5d                   	pop    rbp
+  23:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	53                   	push   rbx
+   9:	48 83 ec 38          	sub    rsp,0x38
+   d:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  11:	48 89 75 d0          	mov    QWORD PTR [rbp-0x30],rsi
+  15:	48 89 55 c8          	mov    QWORD PTR [rbp-0x38],rdx
+  19:	48 8b 5d d8          	mov    rbx,QWORD PTR [rbp-0x28]
+  1d:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  21:	48 89 c7             	mov    rdi,rax
+  24:	e8 00 00 00 00       	call   29 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x29>
+  29:	48 89 c1             	mov    rcx,rax
+  2c:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  30:	48 89 c2             	mov    rdx,rax
+  33:	48 89 ce             	mov    rsi,rcx
+  36:	48 89 df             	mov    rdi,rbx
+  39:	e8 00 00 00 00       	call   3e <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x3e>
+  3e:	48 83 7d d0 00       	cmp    QWORD PTR [rbp-0x30],0x0
+  43:	75 0f                	jne    54 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x54>
+  45:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 4c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x4c>
+  4c:	48 89 c7             	mov    rdi,rax
+  4f:	e8 00 00 00 00       	call   54 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x54>
+  54:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  58:	48 89 c7             	mov    rdi,rax
+  5b:	e8 00 00 00 00       	call   60 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x60>
+  60:	48 8b 55 d0          	mov    rdx,QWORD PTR [rbp-0x30]
+  64:	48 01 d0             	add    rax,rdx
+  67:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  6b:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  6f:	48 8b 4d d0          	mov    rcx,QWORD PTR [rbp-0x30]
+  73:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  77:	48 89 ce             	mov    rsi,rcx
+  7a:	48 89 c7             	mov    rdi,rax
+  7d:	e8 00 00 00 00       	call   82 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x82>
+  82:	eb 1e                	jmp    a2 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0xa2>
+  84:	f3 0f 1e fa          	endbr64
+  88:	48 89 c3             	mov    rbx,rax
+  8b:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  8f:	48 89 c7             	mov    rdi,rax
+  92:	e8 00 00 00 00       	call   97 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0x97>
+  97:	48 89 d8             	mov    rax,rbx
+  9a:	48 89 c7             	mov    rdi,rax
+  9d:	e8 00 00 00 00       	call   a2 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_+0xa2>
+  a2:	48 8b 5d f8          	mov    rbx,QWORD PTR [rbp-0x8]
+  a6:	c9                   	leave
+  a7:	c3                   	ret
+
+Disassembly of section .text._ZN2cv3Mat3ptrINS_3VecIhLi3EEEEEPT_i:
+
+0000000000000000 <_ZN2cv3Mat3ptrINS_3VecIhLi3EEEEEPT_i>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+   f:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  13:	48 8b 48 10          	mov    rcx,QWORD PTR [rax+0x10]
+  17:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1b:	48 8b 40 48          	mov    rax,QWORD PTR [rax+0x48]
+  1f:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+  22:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+  25:	48 98                	cdqe
+  27:	48 0f af c2          	imul   rax,rdx
+  2b:	48 01 c8             	add    rax,rcx
+  2e:	5d                   	pop    rbp
+  2f:	c3                   	ret
+
+Disassembly of section .text._ZN2cv3VecIhLi3EEC2ERKS1_:
+
+0000000000000000 <_ZN2cv3VecIhLi3EEC1ERKS1_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  14:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  18:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  1c:	48 89 d6             	mov    rsi,rdx
+  1f:	48 89 c7             	mov    rdi,rax
+  22:	e8 00 00 00 00       	call   27 <_ZN2cv3VecIhLi3EEC1ERKS1_+0x27>
+  27:	90                   	nop
+  28:	c9                   	leave
+  29:	c3                   	ret
+
+Disassembly of section .text._ZN2cv3VecIhLi3EEixEi:
+
+0000000000000000 <_ZN2cv3VecIhLi3EEixEi>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+   f:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+  12:	48 63 d0             	movsxd rdx,eax
+  15:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  19:	48 01 d0             	add    rax,rdx
+  1c:	5d                   	pop    rbp
+  1d:	c3                   	ret
+
+Disassembly of section .text._ZN2cv3Mat3ptrIhEEPT_i:
+
+0000000000000000 <_ZN2cv3Mat3ptrIhEEPT_i>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+   f:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  13:	48 8b 48 10          	mov    rcx,QWORD PTR [rax+0x10]
+  17:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  1b:	48 8b 40 48          	mov    rax,QWORD PTR [rax+0x48]
+  1f:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+  22:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+  25:	48 98                	cdqe
+  27:	48 0f af c2          	imul   rax,rdx
+  2b:	48 01 c8             	add    rax,rcx
+  2e:	5d                   	pop    rbp
+  2f:	c3                   	ret
+
+Disassembly of section .text._ZN9__gnu_cxx11char_traitsIcE2eqERKcS3_:
+
+0000000000000000 <_ZN9__gnu_cxx11char_traitsIcE2eqERKcS3_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	0f b6 10             	movzx  edx,BYTE PTR [rax]
+  17:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  1b:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  1e:	38 c2                	cmp    dl,al
+  20:	0f 94 c0             	sete   al
+  23:	5d                   	pop    rbp
+  24:	c3                   	ret
+
+Disassembly of section .text._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_M_dataEv:
+
+0000000000000000 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_M_dataEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  10:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  13:	5d                   	pop    rbp
+  14:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_local_dataEv:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_local_dataEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 83 c0 10          	add    rax,0x10
+  18:	48 89 c7             	mov    rdi,rax
+  1b:	e8 00 00 00 00       	call   20 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_local_dataEv+0x20>
+  20:	c9                   	leave
+  21:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 20          	sub    rsp,0x20
+   c:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  10:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+  14:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+  1b:	00 00 
+  1d:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  21:	31 c0                	xor    eax,eax
+  23:	48 8b 55 e0          	mov    rdx,QWORD PTR [rbp-0x20]
+  27:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  2b:	48 89 d6             	mov    rsi,rdx
+  2e:	48 89 c7             	mov    rdi,rax
+  31:	e8 00 00 00 00       	call   36 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm+0x36>
+  36:	c6 45 f7 00          	mov    BYTE PTR [rbp-0x9],0x0
+  3a:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  3e:	48 89 c7             	mov    rdi,rax
+  41:	e8 00 00 00 00       	call   46 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm+0x46>
+  46:	48 8b 55 e0          	mov    rdx,QWORD PTR [rbp-0x20]
+  4a:	48 01 c2             	add    rdx,rax
+  4d:	48 8d 45 f7          	lea    rax,[rbp-0x9]
+  51:	48 89 c6             	mov    rsi,rax
+  54:	48 89 d7             	mov    rdi,rdx
+  57:	e8 00 00 00 00       	call   5c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm+0x5c>
+  5c:	90                   	nop
+  5d:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  61:	64 48 2b 04 25 28 00 	sub    rax,QWORD PTR fs:0x28
+  68:	00 00 
+  6a:	74 05                	je     71 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm+0x71>
+  6c:	e8 00 00 00 00       	call   71 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_set_lengthEm+0x71>
+  71:	c9                   	leave
+  72:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 89 c7             	mov    rdi,rax
+  17:	e8 00 00 00 00       	call   1c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv+0x1c>
+  1c:	83 f0 01             	xor    eax,0x1
+  1f:	84 c0                	test   al,al
+  21:	74 17                	je     3a <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv+0x3a>
+  23:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  27:	48 8b 50 10          	mov    rdx,QWORD PTR [rax+0x10]
+  2b:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  2f:	48 89 d6             	mov    rsi,rdx
+  32:	48 89 c7             	mov    rdi,rax
+  35:	e8 00 00 00 00       	call   3a <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv+0x3a>
+  3a:	90                   	nop
+  3b:	c9                   	leave
+  3c:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE16_M_get_allocatorEv:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE16_M_get_allocatorEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  10:	5d                   	pop    rbp
+  11:	c3                   	ret
+
+Disassembly of section .text._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv:
+
+0000000000000000 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	53                   	push   rbx
+   9:	48 83 ec 18          	sub    rsp,0x18
+   d:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  11:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  15:	48 89 c7             	mov    rdi,rax
+  18:	e8 00 00 00 00       	call   1d <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv+0x1d>
+  1d:	48 89 c3             	mov    rbx,rax
+  20:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  24:	48 89 c7             	mov    rdi,rax
+  27:	e8 00 00 00 00       	call   2c <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv+0x2c>
+  2c:	48 39 c3             	cmp    rbx,rax
+  2f:	0f 94 c0             	sete   al
+  32:	84 c0                	test   al,al
+  34:	74 13                	je     49 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv+0x49>
+  36:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  3a:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  3e:	48 83 f8 0f          	cmp    rax,0xf
+  42:	b8 01 00 00 00       	mov    eax,0x1
+  47:	eb 05                	jmp    4e <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv+0x4e>
+  49:	b8 00 00 00 00       	mov    eax,0x0
+  4e:	48 8b 5d f8          	mov    rbx,QWORD PTR [rbp-0x8]
+  52:	c9                   	leave
+  53:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_M_dataEPc:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_M_dataEPc>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  18:	48 89 10             	mov    QWORD PTR [rax],rdx
+  1b:	90                   	nop
+  1c:	5d                   	pop    rbp
+  1d:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_capacityEm:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_capacityEm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  18:	48 89 50 10          	mov    QWORD PTR [rax+0x10],rdx
+  1c:	90                   	nop
+  1d:	5d                   	pop    rbp
+  1e:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_lengthEm:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_lengthEm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  18:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+  1c:	90                   	nop
+  1d:	5d                   	pop    rbp
+  1e:	c3                   	ret
+
+Disassembly of section .text._ZNSt15__new_allocatorIcED2Ev:
+
+0000000000000000 <_ZNSt15__new_allocatorIcED1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	90                   	nop
+   d:	5d                   	pop    rbp
+   e:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderC2EPcRKS3_:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderC1EPcRKS3_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+   c:	48 89 75 d0          	mov    QWORD PTR [rbp-0x30],rsi
+  10:	48 89 55 c8          	mov    QWORD PTR [rbp-0x38],rdx
+  14:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  18:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  1c:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  20:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  24:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  28:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  2c:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  30:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  34:	90                   	nop
+  35:	90                   	nop
+  36:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  3a:	48 8b 55 d0          	mov    rdx,QWORD PTR [rbp-0x30]
+  3e:	48 89 10             	mov    QWORD PTR [rax],rdx
+  41:	90                   	nop
+  42:	5d                   	pop    rbp
+  43:	c3                   	ret
+
+Disassembly of section .text._ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardC2EPS4_:
+
+0000000000000000 <_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardC1EPS4_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  18:	48 89 10             	mov    QWORD PTR [rax],rdx
+  1b:	90                   	nop
+  1c:	5d                   	pop    rbp
+  1d:	c3                   	ret
+
+Disassembly of section .text._ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardD2Ev:
+
+0000000000000000 <_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardD1Ev>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  17:	48 85 c0             	test   rax,rax
+  1a:	74 0f                	je     2b <_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardD1Ev+0x2b>
+  1c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  20:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  23:	48 89 c7             	mov    rdi,rax
+  26:	e8 00 00 00 00       	call   2b <_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardD1Ev+0x2b>
+  2b:	90                   	nop
+  2c:	c9                   	leave
+  2d:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 60          	sub    rsp,0x60
+   c:	48 89 7d b8          	mov    QWORD PTR [rbp-0x48],rdi
+  10:	48 89 75 b0          	mov    QWORD PTR [rbp-0x50],rsi
+  14:	48 89 55 a8          	mov    QWORD PTR [rbp-0x58],rdx
+  18:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+  1f:	00 00 
+  21:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  25:	31 c0                	xor    eax,eax
+  27:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+  2b:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+  2f:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  33:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  37:	90                   	nop
+  38:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  3c:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  40:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  44:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  48:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4c:	48 2b 45 e0          	sub    rax,QWORD PTR [rbp-0x20]
+  50:	90                   	nop
+  51:	48 89 45 c8          	mov    QWORD PTR [rbp-0x38],rax
+  55:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  59:	48 83 f8 0f          	cmp    rax,0xf
+  5d:	76 3f                	jbe    9e <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x9e>
+  5f:	48 8d 4d c8          	lea    rcx,[rbp-0x38]
+  63:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  67:	ba 00 00 00 00       	mov    edx,0x0
+  6c:	48 89 ce             	mov    rsi,rcx
+  6f:	48 89 c7             	mov    rdi,rax
+  72:	e8 00 00 00 00       	call   77 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x77>
+  77:	48 89 c2             	mov    rdx,rax
+  7a:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  7e:	48 89 d6             	mov    rsi,rdx
+  81:	48 89 c7             	mov    rdi,rax
+  84:	e8 00 00 00 00       	call   89 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x89>
+  89:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+  8d:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  91:	48 89 d6             	mov    rsi,rdx
+  94:	48 89 c7             	mov    rdi,rax
+  97:	e8 00 00 00 00       	call   9c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x9c>
+  9c:	eb 09                	jmp    a7 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0xa7>
+  9e:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  a2:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  a6:	90                   	nop
+  a7:	48 8b 55 b8          	mov    rdx,QWORD PTR [rbp-0x48]
+  ab:	48 8d 45 d0          	lea    rax,[rbp-0x30]
+  af:	48 89 d6             	mov    rsi,rdx
+  b2:	48 89 c7             	mov    rdi,rax
+  b5:	e8 00 00 00 00       	call   ba <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0xba>
+  ba:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  be:	48 89 c7             	mov    rdi,rax
+  c1:	e8 00 00 00 00       	call   c6 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0xc6>
+  c6:	48 89 c1             	mov    rcx,rax
+  c9:	48 8b 55 a8          	mov    rdx,QWORD PTR [rbp-0x58]
+  cd:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+  d1:	48 89 c6             	mov    rsi,rax
+  d4:	48 89 cf             	mov    rdi,rcx
+  d7:	e8 00 00 00 00       	call   dc <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0xdc>
+  dc:	48 c7 45 d0 00 00 00 	mov    QWORD PTR [rbp-0x30],0x0
+  e3:	00 
+  e4:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+  e8:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  ec:	48 89 d6             	mov    rsi,rdx
+  ef:	48 89 c7             	mov    rdi,rax
+  f2:	e8 00 00 00 00       	call   f7 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0xf7>
+  f7:	48 8d 45 d0          	lea    rax,[rbp-0x30]
+  fb:	48 89 c7             	mov    rdi,rax
+  fe:	e8 00 00 00 00       	call   103 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x103>
+ 103:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+ 107:	64 48 2b 04 25 28 00 	sub    rax,QWORD PTR fs:0x28
+ 10e:	00 00 
+ 110:	74 05                	je     117 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x117>
+ 112:	e8 00 00 00 00       	call   117 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag+0x117>
+ 117:	c9                   	leave
+ 118:	c3                   	ret
+
+Disassembly of section .text._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE16_M_get_allocatorEv:
+
+0000000000000000 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE16_M_get_allocatorEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+   c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  10:	5d                   	pop    rbp
+  11:	c3                   	ret
+
+Disassembly of section .text._ZN2cv4MatxIhLi3ELi1EEC2EPKh:
+
+0000000000000000 <_ZN2cv4MatxIhLi3ELi1EEC1EPKh>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+   c:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+  10:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  17:	eb 20                	jmp    39 <_ZN2cv4MatxIhLi3ELi1EEC1EPKh+0x39>
+  19:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  1c:	48 63 d0             	movsxd rdx,eax
+  1f:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  23:	48 01 d0             	add    rax,rdx
+  26:	0f b6 08             	movzx  ecx,BYTE PTR [rax]
+  29:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  2d:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  30:	48 98                	cdqe
+  32:	88 0c 02             	mov    BYTE PTR [rdx+rax*1],cl
+  35:	83 45 fc 01          	add    DWORD PTR [rbp-0x4],0x1
+  39:	83 7d fc 02          	cmp    DWORD PTR [rbp-0x4],0x2
+  3d:	7e da                	jle    19 <_ZN2cv4MatxIhLi3ELi1EEC1EPKh+0x19>
+  3f:	90                   	nop
+  40:	90                   	nop
+  41:	5d                   	pop    rbp
+  42:	c3                   	ret
+
+Disassembly of section .text._ZNSt19__ptr_traits_ptr_toIPccLb0EE10pointer_toERc:
+
+0000000000000000 <_ZNSt19__ptr_traits_ptr_toIPccLb0EE10pointer_toERc>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+   c:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  10:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  14:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  18:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  1c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  20:	90                   	nop
+  21:	5d                   	pop    rbp
+  22:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_destroyEm:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_destroyEm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	41 54                	push   r12
+   a:	53                   	push   rbx
+   b:	48 83 ec 30          	sub    rsp,0x30
+   f:	48 89 7d c8          	mov    QWORD PTR [rbp-0x38],rdi
+  13:	48 89 75 c0          	mov    QWORD PTR [rbp-0x40],rsi
+  17:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+  1b:	4c 8d 60 01          	lea    r12,[rax+0x1]
+  1f:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  23:	48 89 c7             	mov    rdi,rax
+  26:	e8 00 00 00 00       	call   2b <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_destroyEm+0x2b>
+  2b:	48 89 c3             	mov    rbx,rax
+  2e:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  32:	48 89 c7             	mov    rdi,rax
+  35:	e8 00 00 00 00       	call   3a <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_destroyEm+0x3a>
+  3a:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  3e:	48 89 5d e0          	mov    QWORD PTR [rbp-0x20],rbx
+  42:	4c 89 65 e8          	mov    QWORD PTR [rbp-0x18],r12
+  46:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  4a:	48 8b 4d e0          	mov    rcx,QWORD PTR [rbp-0x20]
+  4e:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  52:	48 89 ce             	mov    rsi,rcx
+  55:	48 89 c7             	mov    rdi,rax
+  58:	e8 00 00 00 00       	call   5d <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_destroyEm+0x5d>
+  5d:	90                   	nop
+  5e:	90                   	nop
+  5f:	48 83 c4 30          	add    rsp,0x30
+  63:	5b                   	pop    rbx
+  64:	41 5c                	pop    r12
+  66:	5d                   	pop    rbp
+  67:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	53                   	push   rbx
+   9:	48 83 ec 28          	sub    rsp,0x28
+   d:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  11:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+  15:	48 89 55 d8          	mov    QWORD PTR [rbp-0x28],rdx
+  19:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  1d:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+  20:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  24:	48 89 c7             	mov    rdi,rax
+  27:	e8 00 00 00 00       	call   2c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0x2c>
+  2c:	48 39 d8             	cmp    rax,rbx
+  2f:	0f 92 c0             	setb   al
+  32:	84 c0                	test   al,al
+  34:	74 0f                	je     45 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0x45>
+  36:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 3d <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0x3d>
+  3d:	48 89 c7             	mov    rdi,rax
+  40:	e8 00 00 00 00       	call   45 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0x45>
+  45:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  49:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  4c:	48 39 45 d8          	cmp    QWORD PTR [rbp-0x28],rax
+  50:	73 52                	jae    a4 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0xa4>
+  52:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  56:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+  59:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  5d:	48 01 c0             	add    rax,rax
+  60:	48 39 c2             	cmp    rdx,rax
+  63:	73 3f                	jae    a4 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0xa4>
+  65:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  69:	48 8d 14 00          	lea    rdx,[rax+rax*1]
+  6d:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  71:	48 89 10             	mov    QWORD PTR [rax],rdx
+  74:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  78:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+  7b:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  7f:	48 89 c7             	mov    rdi,rax
+  82:	e8 00 00 00 00       	call   87 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0x87>
+  87:	48 39 d8             	cmp    rax,rbx
+  8a:	0f 92 c0             	setb   al
+  8d:	84 c0                	test   al,al
+  8f:	74 13                	je     a4 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0xa4>
+  91:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  95:	48 89 c7             	mov    rdi,rax
+  98:	e8 00 00 00 00       	call   9d <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0x9d>
+  9d:	48 8b 55 e0          	mov    rdx,QWORD PTR [rbp-0x20]
+  a1:	48 89 02             	mov    QWORD PTR [rdx],rax
+  a4:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  a8:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  ab:	48 8d 58 01          	lea    rbx,[rax+0x1]
+  af:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  b3:	48 89 c7             	mov    rdi,rax
+  b6:	e8 00 00 00 00       	call   bb <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0xbb>
+  bb:	48 89 de             	mov    rsi,rbx
+  be:	48 89 c7             	mov    rdi,rax
+  c1:	e8 00 00 00 00       	call   c6 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm+0xc6>
+  c6:	48 8b 5d f8          	mov    rbx,QWORD PTR [rbp-0x8]
+  ca:	c9                   	leave
+  cb:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 20          	sub    rsp,0x20
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  14:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+  18:	48 83 7d e8 01       	cmp    QWORD PTR [rbp-0x18],0x1
+  1d:	75 15                	jne    34 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm+0x34>
+  1f:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  23:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  27:	48 89 d6             	mov    rsi,rdx
+  2a:	48 89 c7             	mov    rdi,rax
+  2d:	e8 00 00 00 00       	call   32 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm+0x32>
+  32:	eb 17                	jmp    4b <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm+0x4b>
+  34:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  38:	48 8b 4d f0          	mov    rcx,QWORD PTR [rbp-0x10]
+  3c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  40:	48 89 ce             	mov    rsi,rcx
+  43:	48 89 c7             	mov    rdi,rax
+  46:	e8 00 00 00 00       	call   4b <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm+0x4b>
+  4b:	90                   	nop
+  4c:	c9                   	leave
+  4d:	c3                   	ret
+
+Disassembly of section .text._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_local_dataEv:
+
+0000000000000000 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_local_dataEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 10          	sub    rsp,0x10
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  14:	48 83 c0 10          	add    rax,0x10
+  18:	48 89 c7             	mov    rdi,rax
+  1b:	e8 00 00 00 00       	call   20 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_M_local_dataEv+0x20>
+  20:	c9                   	leave
+  21:	c3                   	ret
+
+Disassembly of section .text._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8max_sizeEv:
+
+0000000000000000 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8max_sizeEv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 40          	sub    rsp,0x40
+   c:	48 89 7d c8          	mov    QWORD PTR [rbp-0x38],rdi
+  10:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+  17:	00 00 
+  19:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  1d:	31 c0                	xor    eax,eax
+  1f:	48 b8 ff ff ff ff ff 	movabs rax,0x7fffffffffffffff
+  26:	ff ff 7f 
+  29:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+  2d:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  31:	48 89 c7             	mov    rdi,rax
+  34:	e8 00 00 00 00       	call   39 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8max_sizeEv+0x39>
+  39:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  3d:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  41:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  45:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  49:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  4d:	48 b8 ff ff ff ff ff 	movabs rax,0x7fffffffffffffff
+  54:	ff ff 7f 
+  57:	90                   	nop
+  58:	90                   	nop
+  59:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  5d:	48 8d 55 d8          	lea    rdx,[rbp-0x28]
+  61:	48 8d 45 d0          	lea    rax,[rbp-0x30]
+  65:	48 89 d6             	mov    rsi,rdx
+  68:	48 89 c7             	mov    rdi,rax
+  6b:	e8 00 00 00 00       	call   70 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8max_sizeEv+0x70>
+  70:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  73:	48 83 e8 01          	sub    rax,0x1
+  77:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+  7b:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+  82:	00 00 
+  84:	74 05                	je     8b <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8max_sizeEv+0x8b>
+  86:	e8 00 00 00 00       	call   8b <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8max_sizeEv+0x8b>
+  8b:	c9                   	leave
+  8c:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsIPKcEEvPcT_S9_:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsIPKcEEvPcT_S9_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 30          	sub    rsp,0x30
+   c:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  10:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+  14:	48 89 55 d8          	mov    QWORD PTR [rbp-0x28],rdx
+  18:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  1c:	48 2b 45 e0          	sub    rax,QWORD PTR [rbp-0x20]
+  20:	48 89 c2             	mov    rdx,rax
+  23:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  27:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  2b:	48 8b 4d f8          	mov    rcx,QWORD PTR [rbp-0x8]
+  2f:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  33:	48 89 ce             	mov    rsi,rcx
+  36:	48 89 c7             	mov    rdi,rax
+  39:	e8 00 00 00 00       	call   3e <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsIPKcEEvPcT_S9_+0x3e>
+  3e:	90                   	nop
+  3f:	c9                   	leave
+  40:	c3                   	ret
+
+Disassembly of section .text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_S_allocateERS3_m:
+
+0000000000000000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_S_allocateERS3_m>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 30          	sub    rsp,0x30
+   c:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  10:	48 89 75 d0          	mov    QWORD PTR [rbp-0x30],rsi
+  14:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  18:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  1c:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  20:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  24:	48 8b 4d f8          	mov    rcx,QWORD PTR [rbp-0x8]
+  28:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  2c:	ba 00 00 00 00       	mov    edx,0x0
+  31:	48 89 ce             	mov    rsi,rcx
+  34:	48 89 c7             	mov    rdi,rax
+  37:	e8 00 00 00 00       	call   3c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_S_allocateERS3_m+0x3c>
+  3c:	90                   	nop
+  3d:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  41:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  45:	c9                   	leave
+  46:	c3                   	ret
+
+Disassembly of section .text._ZNSt19__ptr_traits_ptr_toIPKcS0_Lb0EE10pointer_toERS0_:
+
+0000000000000000 <_ZNSt19__ptr_traits_ptr_toIPKcS0_Lb0EE10pointer_toERS0_>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+   c:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  10:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  14:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  18:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  1c:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  20:	90                   	nop
+  21:	5d                   	pop    rbp
+  22:	c3                   	ret
+
+Disassembly of section .text._ZNSt15__new_allocatorIcE10deallocateEPcm:
+
+0000000000000000 <_ZNSt15__new_allocatorIcE10deallocateEPcm>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 20          	sub    rsp,0x20
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  14:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+  18:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  1c:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  20:	48 89 d6             	mov    rsi,rdx
+  23:	48 89 c7             	mov    rdi,rax
+  26:	e8 00 00 00 00       	call   2b <_ZNSt15__new_allocatorIcE10deallocateEPcm+0x2b>
+  2b:	c9                   	leave
+  2c:	c3                   	ret
+
+Disassembly of section .text._ZNSt15__new_allocatorIcE8allocateEmPKv:
+
+0000000000000000 <_ZNSt15__new_allocatorIcE8allocateEmPKv>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 30          	sub    rsp,0x30
+   c:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  10:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+  14:	48 89 55 d8          	mov    QWORD PTR [rbp-0x28],rdx
+  18:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  1c:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  20:	48 b8 ff ff ff ff ff 	movabs rax,0x7fffffffffffffff
+  27:	ff ff 7f 
+  2a:	48 3b 45 e0          	cmp    rax,QWORD PTR [rbp-0x20]
+  2e:	0f 92 c0             	setb   al
+  31:	0f b6 c0             	movzx  eax,al
+  34:	48 85 c0             	test   rax,rax
+  37:	0f 95 c0             	setne  al
+  3a:	84 c0                	test   al,al
+  3c:	74 05                	je     43 <_ZNSt15__new_allocatorIcE8allocateEmPKv+0x43>
+  3e:	e8 00 00 00 00       	call   43 <_ZNSt15__new_allocatorIcE8allocateEmPKv+0x43>
+  43:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  47:	48 89 c7             	mov    rdi,rax
+  4a:	e8 00 00 00 00       	call   4f <_ZNSt15__new_allocatorIcE8allocateEmPKv+0x4f>
+  4f:	90                   	nop
+  50:	c9                   	leave
+  51:	c3                   	ret

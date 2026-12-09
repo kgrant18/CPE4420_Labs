@@ -1,0 +1,14 @@
+config=optimized-pool kernel=neon prefetch=1 threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5749.3 ms_per_frame=47.911
+config=optimized-pool kernel=neon prefetch=1 threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5737.2 ms_per_frame=47.810
+config=optimized-pool kernel=neon prefetch=1 threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5757.1 ms_per_frame=47.976
+config=optimized-pool kernel=neon prefetch=1 threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5737.4 ms_per_frame=47.812
+config=optimized-pool kernel=neon prefetch=1 threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=5757.2 ms_per_frame=47.976
+
+ Performance counter stats for './sobel_optimized --prefetch 1 --threads 1 --iterations 120 --pool --kernel neon' (5 runs):
+
+    10,029,660,670      cycles:u                                                                ( +-  0.04% )
+     4,639,240,401      instructions:u                   #    0.46  insn per cycle              ( +-  0.00% )
+   <not supported>      cycles:k                                                              
+
+           7.49761 +- 0.00517 seconds time elapsed  ( +-  0.07% )
+

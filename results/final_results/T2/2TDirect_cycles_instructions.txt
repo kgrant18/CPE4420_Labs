@@ -1,0 +1,14 @@
+config=optimized-pool kernel=direct threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2937.5 ms_per_frame=24.479
+config=optimized-pool kernel=direct threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2925.7 ms_per_frame=24.380
+config=optimized-pool kernel=direct threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2930.4 ms_per_frame=24.420
+config=optimized-pool kernel=direct threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2932.6 ms_per_frame=24.438
+config=optimized-pool kernel=direct threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2935.0 ms_per_frame=24.458
+
+ Performance counter stats for './sobel_optimized --threads 2 --iterations 120 --pool --kernel direct' (5 runs):
+
+    10,160,274,527      cycles:u                                                                ( +-  0.05% )
+     4,836,858,675      instructions:u                   #    0.48  insn per cycle              ( +-  0.00% )
+   <not supported>      cycles:k                                                              
+
+           4.67227 +- 0.00466 seconds time elapsed  ( +-  0.10% )
+

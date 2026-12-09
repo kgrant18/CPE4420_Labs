@@ -4,3 +4,4 @@ sobel_optimized
 *.png
 *.mp4
 *.ppm
+tests/images/

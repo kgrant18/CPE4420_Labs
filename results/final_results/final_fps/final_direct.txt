@@ -1,0 +1,1 @@
+video=4k_video.mp4 mode=pool kernel=direct threads=4 frames=1563 total_s=300.10 fps=5.208 decode_ms_per_frame=163.00 process_ms_per_frame=29.01 last_checksum=5e76248332391159

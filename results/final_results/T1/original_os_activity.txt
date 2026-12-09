@@ -1,0 +1,15 @@
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45238.7 ms_per_frame=376.989
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45244.3 ms_per_frame=377.036
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45232.0 ms_per_frame=376.933
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45234.8 ms_per_frame=376.956
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45246.2 ms_per_frame=377.051
+
+ Performance counter stats for './original --iterations 120' (5 runs):
+
+    46,929,868,514      task-clock                       #    0.999 CPUs utilized               ( +-  0.01% )
+             1,148      context-switches                 #   24.462 /sec                        ( +-  1.65% )
+                 0      cpu-migrations                   #    0.000 /sec                      
+            15,776      page-faults                      #  336.161 /sec                        ( +-  0.00% )
+
+          46.97506 +- 0.00459 seconds time elapsed  ( +-  0.01% )
+

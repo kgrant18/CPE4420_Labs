@@ -71,9 +71,9 @@ void performSobelOperation(cv::Mat& gray, cv::Mat& out) {
             int p01 = gray.at<uchar>(y - 1, x);                                                                
             int p02 = gray.at<uchar>(y - 1, x + 1);                                                            
                                                                                                                      
-            int p10 = gray.at<uchar>(y,     x - 1);                                                            
-            int p11 = gray.at<uchar>(y,     x);                                                                
-            int p12 = gray.at<uchar>(y,     x + 1);                                                            
+            int p10 = gray.at<uchar>(y, x - 1);                                                            
+            int p11 = gray.at<uchar>(y, x);                                                                
+            int p12 = gray.at<uchar>(y, x + 1);                                                            
                                                                                                                     
             int p20 = gray.at<uchar>(y + 1, x - 1);                                                            
             int p21 = gray.at<uchar>(y + 1, x);                                                                
@@ -127,24 +127,29 @@ bool loadFrame(const std::string& file_path, cv::Mat& frame) {
 /**************************************************************************
 * Function: checksum
 * 
-* Description: 64-bit FNV-la checksum function applied to every byte of an image
-*              in row-major order to detect if the image has changed (adopted 
-*              from Claude Code)
+* Description: FNV-1a checksum function provided by Professor
 *
 * return: uint64_t
 *
 **************************************************************************/
 
-uint64_t checksum(const cv::Mat& image) {
-   uint64_t h = 1469598103934665603ULL;
-   for (int y = 0; y < image.rows; y++) {
-        const uchar* p = image.ptr<uchar>(y); 
-        for (int x = 0; x < image.cols; x++) {
-            h ^= p[x]; h *= 1099511628211ULL;
-        }
-   }
+std::uint64_t checksum(const cv::Mat& image) {
+    if (image.type() != CV_8UC1) {
+        throw std::invalid_argument("checksum expects a CV_8UC1 image");
+    }
 
-   return h;
+    std::uint64_t hash = 14695981039346656037ULL;
+    constexpr std::uint64_t prime = 1099511628211ULL;
+
+    for (int y = 0; y < image.rows; ++y) {
+        const std::uint8_t* row = image.ptr<std::uint8_t>(y);
+        for (int x = 0; x < image.cols; ++x) {
+            hash ^= row[x];
+            hash *= prime;
+        }
+    }
+
+    return hash;
 }
 
 /**************************************************************************

@@ -1,0 +1,14 @@
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45241.8 ms_per_frame=377.015
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45224.6 ms_per_frame=376.872
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45240.3 ms_per_frame=377.003
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45236.1 ms_per_frame=376.967
+config=original threads=1 iterations=120 checksum=97d30483e5dd6325 loop_ms=45216.4 ms_per_frame=376.803
+
+ Performance counter stats for './original --iterations 120' (5 runs):
+
+    64,865,806,321      cycles:u                                                                ( +-  0.00% )
+    67,304,845,342      instructions:u                   #    1.04  insn per cycle              ( +-  0.00% )
+       823,620,630      cycles:k                                                                ( +-  0.60% )
+
+          46.97346 +- 0.00534 seconds time elapsed  ( +-  0.01% )
+
