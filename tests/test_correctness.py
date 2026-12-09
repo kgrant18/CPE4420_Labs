@@ -11,7 +11,7 @@ import sys
 
 THREADS = [1, 2, 3, 4, 8]
 MODES = [[], ["--pool"]]
-KERNELS = ["direct", "separable"]
+KERNELS = ["direct", "separable", "neon"]
 
 
 def run(cmd):

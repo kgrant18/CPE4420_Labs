@@ -1,0 +1,14 @@
+config=optimized threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2987.4 ms_per_frame=24.895
+config=optimized threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2988.9 ms_per_frame=24.907
+config=optimized threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2995.4 ms_per_frame=24.961
+config=optimized threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2984.1 ms_per_frame=24.868
+config=optimized threads=2 iterations=120 checksum=97d30483e5dd6325 loop_ms=2989.8 ms_per_frame=24.915
+
+ Performance counter stats for './sobel_optimized --threads 2 --iterations 120' (5 runs):
+
+    10,181,507,512      cycles:u                                                                ( +-  0.10% )
+     4,838,427,257      instructions:u                   #    0.48  insn per cycle              ( +-  0.00% )
+       513,439,644      cycles:k                                                                ( +-  0.20% )
+
+           4.73944 +- 0.00676 seconds time elapsed  ( +-  0.14% )
+

@@ -1,0 +1,14 @@
+config=optimized-pool kernel=neon threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2062.6 ms_per_frame=17.189
+config=optimized-pool kernel=neon threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2053.9 ms_per_frame=17.115
+config=optimized-pool kernel=neon threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2030.4 ms_per_frame=16.920
+config=optimized-pool kernel=neon threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2047.6 ms_per_frame=17.063
+config=optimized-pool kernel=neon threads=4 iterations=120 checksum=97d30483e5dd6325 loop_ms=2058.3 ms_per_frame=17.152
+
+ Performance counter stats for './sobel_optimized --threads 4 --iterations 120 --pool --kernel neon' (5 runs):
+
+    12,739,121,894      cycles:u                                                                ( +-  0.17% )
+     4,279,857,826      instructions:u                   #    0.34  insn per cycle              ( +-  0.00% )
+   <not supported>      cycles:k                                                              
+
+           3.79415 +- 0.00548 seconds time elapsed  ( +-  0.14% )
+

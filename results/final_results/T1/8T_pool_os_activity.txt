@@ -1,0 +1,15 @@
+config=optimized-pool threads=8 iterations=120 checksum=97d30483e5dd6325 loop_ms=2152.6 ms_per_frame=17.938
+config=optimized-pool threads=8 iterations=120 checksum=97d30483e5dd6325 loop_ms=2197.9 ms_per_frame=18.316
+config=optimized-pool threads=8 iterations=120 checksum=97d30483e5dd6325 loop_ms=2184.1 ms_per_frame=18.201
+config=optimized-pool threads=8 iterations=120 checksum=97d30483e5dd6325 loop_ms=2163.5 ms_per_frame=18.030
+config=optimized-pool threads=8 iterations=120 checksum=97d30483e5dd6325 loop_ms=2195.2 ms_per_frame=18.293
+
+ Performance counter stats for './sobel_optimized --threads 8 --iterations 120 --pool' (5 runs):
+
+     9,842,156,397      task-clock                       #    2.499 CPUs utilized               ( +-  0.29% )
+             3,630      context-switches                 #  368.822 /sec                        ( +-  1.28% )
+               178      cpu-migrations                   #   18.085 /sec                        ( +- 11.93% )
+            13,794      page-faults                      #    1.402 K/sec                       ( +-  0.00% )
+
+           3.93772 +- 0.00872 seconds time elapsed  ( +-  0.22% )
+

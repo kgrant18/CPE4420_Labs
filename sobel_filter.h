@@ -67,5 +67,6 @@ void startPool(Pool& pool, Workspace& workspace, int numThreads, KernelFn kernel
 void runPool(Pool& pool, const cv::Mat& frame); 
 void stopPool(Pool& pool); 
 void performSeparableSobel(const cv::Mat& frame, cv::Mat& out, RowBuffers& bufs, int startRow, int endRow); 
+void performNeonSobel(const cv::Mat& frame, cv::Mat& out, RowBuffers& bufs, int startRow, int endRow);
 
 #endif // _SOBEL_FILTER_H
